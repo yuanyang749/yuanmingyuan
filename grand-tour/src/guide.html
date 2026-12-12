@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>圆明三园 · 画中行  |  随片读图</title>
-<meta name="description" content="从《圆明园四十景图》走入长春园与绮春园。七分钟三维园林漫游，按景跳转，随片对读历史图册。">
+<title>圆明三园 · 画中行 · 全园宣传片  |  随片读图</title>
+<meta name="description" content="从《圆明园四十景图》走入长春园与绮春园。七分钟三维园林漫游，配普通话与英语解说、中英字幕，可按景跳转，对读历史图册。">
 <style>
 :root{--pine:#103a32;--ink:#233e35;--sand:#efe9dc;--red:#963926;--line:#d9d3c6;--song:"Songti SC","STSong","Noto Serif CJK SC",serif}
 *{box-sizing:border-box}
@@ -32,6 +32,10 @@ nav button[aria-pressed=true]{background:var(--pine);color:#fffaec}
 time{color:#677067;letter-spacing:.035em;font:14px ui-monospace,monospace}
 #replay{border:1px solid #aaa38e;font-size:14px;padding:4px 14px;color:var(--pine)}
 #replay:hover{background:#eee5d4}
+#detail{display:flex;justify-content:flex-start;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+#detail button{font-family:var(--song);font-weight:600;padding:3px 0;color:var(--pine)}
+#detail button:hover{color:var(--red);text-decoration:underline;text-underline-offset:.28em}
+#detail span{color:var(--red)}
 a{color:var(--red);text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
 #sources{font-size:15px;display:flex;flex-wrap:wrap;justify-content:flex-start;margin-top:3px}
 footer{font-size:14px;margin-top:25px;padding:15px 0 36px;color:#53665c;border-top:1px solid var(--line)}
@@ -43,13 +47,21 @@ footer p{margin:0 0 7px}
 @media(max-width:820px){main{grid-template-columns:1fr;margin-top:14px}aside{height:390px}section p{font-size:17px}header small{font-size:12px;letter-spacing:.02em}.label{font-size:15px}}
 @media(max-width:480px){header div{gap:4px;flex-wrap:wrap}header small{white-space:nowrap}#sources{gap:8px 14px}section h2{font-size:21px}#replay{flex-shrink:0}footer a{line-height:2.2}}
 </style>
-<header><div><h1>圆明三园 · 画中行</h1><small>随片读图　07′00″</small></div></header>
+<header><div><h1>圆明三园 · 画中行</h1><small>中英双语解说　07′00″</small></div></header>
 <main>
 <section>
-<video controls playsinline preload="metadata" poster="Preview.jpg" src="MOVIE_FILE" aria-label="圆明三园七分钟漫游，配乐及环境声，无旁白"></video>
+<video controls playsinline preload="metadata" poster="Preview.jpg" src="MOVIE_FILE" aria-label="圆明三园七分钟漫游，普通话解说，中英双语字幕"></video>
 <div><h2 id="name">三园总览</h2><button id="replay">重看本景</button></div>
 <p id="note"></p>
 <div id="sources"></div>
+<div id="detail" role="group" aria-label="直达近景">
+<span>细看</span>
+<button data-start="12.65">正大光明匾</button>
+<button data-start="23.96">圓明園匾</button>
+<button data-start="311.10">辰龙</button>
+<button data-start="316.06">午马</button>
+<button data-start="318.76">十二兽首齐喷</button>
+</div>
 </section>
 <aside>
 <div class="label">按景寻访 <time>71 章</time></div>
@@ -58,17 +70,18 @@ footer p{margin:0 0 7px}
 </aside>
 </main>
 <footer>
+<p>默认播放 Algenib 普通话解说，左下方为中英字幕。要听英文版，可在支持切换音轨的播放器里选择 English narration。</p>
 <p>本片收录圆明园四十景与另两园选景。画册、铜版画和嘉庆、道光时期的记载分属不同年代。景物为三维推演，片中距离和景点次序不宜当作实地路线。</p>
 <p>鸟瞰平面据 Kallgan 的 <a href="https://commons.wikimedia.org/wiki/File:Yuanmingyuan_plan.jpg">Yuanmingyuan plan</a> 简化改绘，添加地形、建筑与中文标注。改编地图沿用 <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。</p>
-<a href="Forty-Views.jpg">四十景总览</a><a href="Changchun-Qichun.jpg">长春园与绮春园总览</a><a href="Fish-Detail.mp4">临池观鱼近景</a>FILM_LINKS
+<a href="Forty-Views.jpg">四十景总览</a><a href="Changchun-Qichun.jpg">长春园与绮春园总览</a><a href="Tablets-Haiyantang.jpg">匾额与十二兽首</a><a href="narration/Guide.zh-en.srt" download>中英字幕</a>FILM_LINKS
 </footer>
 <script>
 const route=ROUTE_DATA;
 const ask=s=>document.querySelector(s);
 const movie=ask('video'),tabs=[...document.querySelectorAll('nav button')],list=ask('#chapters');
 let active=-1,shown=-1;
-function jump(q){
-  movie.currentTime=q.start;
+function jump(q,time=q.start){
+  movie.currentTime=time;
   change(q.chapter);
   movie.play().catch(()=>{});
 }
@@ -101,6 +114,10 @@ function change(n){
   ask('#sources').innerHTML='史料对读　'+q.links.map(([t,u])=>'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+t+' ↗</a>').join(' ');
 }
 tabs.forEach((t,i)=>t.onclick=()=>show(i));
+for(const b of document.querySelectorAll('#detail button')){
+  const at=Number(b.dataset.start);
+  b.onclick=()=>jump(route.findLast(q=>q.start<=at),at);
+}
 ask('#replay').onclick=()=>jump(route[active]);
 movie.ontimeupdate=()=>{
  const n=route.findLastIndex(q=>q.start<=movie.currentTime+.001);

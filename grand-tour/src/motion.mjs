@@ -3,17 +3,17 @@ import * as T from 'three';
 import {cruise} from './cruise.mjs';
 const {sin,cos,PI,sqrt}=Math;
 const V=(x,y,z)=>new T.Vector3(x,y,z);
-export async function weather(scene,id,W,camera,distance) {
+export async function weather(scene,id,W,camera,distance,renderer,sunDirection) {
  let seed=id*137+74;
  const random=()=>((seed=seed*16807%2147483647)/2147483647);
  const sky=new T.HemisphereLight(0xfff9e7,0x7c8898,1.67);sky.position.set(0,0,1);scene.add(sky);
- const sun=new T.DirectionalLight(0xffe2bd,2.15);sun.position.set(id===60?1:-1,-.45,.6);scene.add(sun);
+ const sun=new T.DirectionalLight(0xffe2bd,2.15);sun.position.copy(sunDirection);scene.add(sun);
 
  if(id===32)return cruise(scene,camera); if(id===29)return birds(scene,camera);
  const updates=[];
  if(id===10)seed=937156280; // Keep the original willow branch layout.
  if([4,5,9,10,14,18,21,23,31,39,45,59,60,61,67,68].includes(id))
-    updates.push(boughs(scene,id,camera,distance,random));
+    updates.push(boughs(scene,id,camera,distance,random,renderer,sunDirection));
  if([9,14,31,34,61,67].includes(id))updates.push(drifting(scene,id,camera,distance,random));
  if(id===60||id===3)updates.push(leaves(scene,random,id));
  if(id===1)updates.push(pollen(scene,random,W,camera,distance));

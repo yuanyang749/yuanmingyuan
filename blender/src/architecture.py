@@ -1,4 +1,5 @@
 from studio import *
+from ornament import scrollwork,panel,pendant
 
 class Carpenters:
     def __init__(self,pal):
@@ -15,6 +16,17 @@ class Carpenters:
             for i in range(round(base/.16)):
                 H=base-.16*i
                 b.box('stone',0,-d/2-1.58-i*.35,H*.48-.10,w*.4,.38,H*.96+.20)
+            if quality:
+                # Dressed stone courses, ledges and offset joints at the plinth.
+                for side in [-1,1]:
+                    for level,band,thick in [('plinth',base*.14,.11),('stone',base*.69,.054),('stone',base*.795,.071)]:
+                        b.box(level,0,side*(d/2+1.31),band,w+2.74,.13,thick)
+                        b.box(level,side*(w/2+1.31),0,band,.13,d+2.62,thick)
+                    r=round((w+2.6)/1.9)
+                    for k1 in range(r):
+                        span=(w+2.6)/r
+                        xx=-w/2-1.3+span*(k1+.5)
+                        b.box('stone' if k1%4 else 'plinth',xx,side*(d/2+1.308),base*.425,span-.017,.029,.42*base)
             e=min(2.44,h*.342)
             pavilion=style=='pavilion'
             two=style in ('pavilion','tower')
@@ -47,7 +59,14 @@ class Carpenters:
             W,D,n=(d,w,max(1,round(d/(w/bays)))) if flip else (w,d,bays)
             for sign in (-1,1):
                 def pt(x,p,h):return (sign*(D/2+p),x,h) if flip else (x,sign*(D/2+p),h)
-                def beam(m,x,p,h,L,S,B):b.box(m,*pt(x,p,h),S if flip else L,L if flip else S,B)
+                openhall=w==34 and d==14 and not flip and sign<0
+                def beam(m,x,p,h,L,S,B):
+                    if openhall and p<-.46 and abs(x)<W/(2*n):
+                        if L<W/n:return
+                        a=(L-W/n)/2
+                        for f in [-1,1]:b.box(m,*pt(f*(L-a)/2,p,h),a,S,B)
+                        return
+                    b.box(m,*pt(x,p,h),S if flip else L,L if flip else S,B)
                 beam('beam',0,0,t-H*.076,W+2*R,2*R,.151*H)
                 if q:
                     for a,m in ((.018,'jade'),(.037,'gold'),(.13,'gold'),(.147,'jade')):
@@ -55,10 +74,12 @@ class Carpenters:
                 for i in range(n+1):
                     x=-W/2+i*W/n
                     if not (flip and i in (0,n)):
-                        b.rod('red',pt(x,0,z),pt(x,0,t),R,16 if q else 7,R*.91)
+                        b.rod('red',pt(x,0,z),pt(x,0,t),R,24 if q else 8,R*.91)
                         if q:
                             b.rod('stone',pt(x,0,z),pt(x,0,z+.18),R*1.51,12)
                             b.rod('plinth',pt(x,0,z+.18),pt(x,0,z+.32),R*1.5,12,R*1.13)
+                            for dz,rr,hh,m in [(.018,1.64,.054,'stone'),(.132,1.57,.041,'stone'),(.192,1.49,.028,'stone'),(.261,1.36,.045,'stone'),(.324,1.17,.046,'wood'),(.37,1.05,.019,'gilt')]:
+                                b.rod(m,pt(x,0,z+dz),pt(x,0,z+dz+hh),R*rr,18,R*rr*.94)
                             for k in (.15,.18):b.rod('gold',pt(x,0,t-k*H),pt(x,0,t-k*H+.04),R*1.025,12)
                     if i==n:continue
                     mid=x+.5*W/n;span=W/n
@@ -71,29 +92,16 @@ class Carpenters:
                                 beam('red',u,.34+l*.2,t-.057+l*.154,.17,.53,.177)
                                 for s in (-1,1):beam('gold',u+s*(.14+l*.12),.443+l*.099,t-.032+l*.154,.041,.045,.071)
                         beam('jade',mid,R+.008,t-.084*H,.67*span,.04,.063*H)
-                        if q==2 and not flip and sign<0:
-                            # Pairs of cloud scrolls, roundels and pin-stripes over the lintels.
-                            for sign2 in (-1,1):
-                                beam('gold',mid,R+.026,t-H*(.084+.043*sign2),.83*span,.024,.014)
-                                for k1 in range(2):
-                                    for j1 in (-1,1):
-                                        X=mid+sign2*(.134+.233*k1)*span
-                                        for j in range(17):
-                                            def S(i):
-                                                a=i*.33;rad=(.037-.00166*i)*H
-                                                return pt(X+sign2*rad*1.35*cos(a),R+.056,t-.084*H+j1*(.012*H+rad*.64*sin(a)))
-                                            b.rod('gold' if k1 else 'paper',S(j),S(j+1),.012,4)
-                                for k1 in range(5):
-                                    X=mid+(.406+.016*k1)*sign2*span
-                                    b.rod('gold',pt(X,R+.058,t-.117*H),pt(X,R+.058,t-.052*H),.012,5)
-                            for j1 in range(7):
-                                u=j1*tau/7
-                                b.rod('gold',pt(mid,R+.07,t-.084*H),pt(mid+.154*cos(u),R+.07,t-.084*H+.096*sin(u)),.023,6,.012)
-                        for j in (-1,0,1):
-                            X=mid+j*.245*span
-                            for s in (-1,1):
-                                for a in (-1,1):
-                                    b.rod('gold',pt(X,R+.048,t-H*(.084+.025*a)),pt(X+.079*s*span,R+.048,t-.084*H),.015,4)
+                        if sign<0 or q==2:
+                            scrollwork(b,pt,mid,R+.053,t-H*.082,span,.108*H,q==2)
+                            for a in [-1,1]:
+                                beam('gilt',mid,R+.073,t-H*(.082+a*.055),span*.91,.021,.012)
+                                for k1 in range(3):
+                                    u=mid+a*span*(.384+.026*k1)
+                                    beam('pale' if k1==1 else 'gilt',u,R+.057,t-.082*H,.017,.041,H*.089)
+                            if not bare:
+                                for a,m in [(0,'azurite'),(.071,'gilt'),(.083,'wood')]:
+                                    beam(m,mid,-.36,t-H*.149-a,span,.19,.113 if not a else .024)
                     if bare:
                         if q and (sign>0 or flip):
                             for h in (.25,.87):beam('red',mid,0,z+h,span,.105,.103)
@@ -109,18 +117,38 @@ class Carpenters:
                         beam('paper',0,-inset,z+H*.592,size,.08,H*.502)
                         for k in range(rows):
                             cx=(k+.5)*dx-size/2
+                            if openhall and abs(cx)<W/(2*n):continue
                             beam('red',cx-dx*.5,-inset+.085,z+H*.433,.095,.13,H*.867)
                             beam('red',cx,-inset+.059,z+H*.189,dx*.76,.048,H*.198)
                             for s in [-1,1]:
                                 beam('gold',cx+dx*.38*s,-inset+.09,z+H*.189,.018,.021,H*.198)
                                 for a in [-1,1]:
                                     b.rod('gold',pt(cx,-inset+.103,z+H*(.192+.077*a)),pt(cx+.29*s*dx,-inset+.103,z+.192*H),.013,4)
+                            if not flip and sign<0:
+                                panel(b,pt,cx,-inset+.116,z+H*.189,dx,.20*H)
+                                if k%2==0:
+                                    b.rod('gilt',pt(cx+.34*dx,-inset+.128,z+H*.415),pt(cx+.34*dx,-inset+.19,z+H*.415),.041,10)
+                                if q==2:
+                                    for u in (.395,.701,.788):
+                                        for a1 in [-1,1]:
+                                            for a2 in [-1,1]:
+                                                b.rod('vermilion',pt(cx+dx*.335*a1,-inset+.119,z+H*u),pt(cx,-inset+.119,z+H*(u+.044*a2)),.015,4)
                             if not flip and sign<0 and q==2:
                                 for a in range(1,6):beam('wood',cx+dx*(a/6-.5),-inset+.069,z+H*.586,.023,.057,H*.48)
                             else:
                                 for a in [-1,0,1]:beam('wood',cx+dx*a/4,-inset+.069,z+H*.586,.031,.05,H*.48)
                         for j in range(1,15 if q==2 else 10):
                             beam('wood',0,-inset+.071,z+H*(.341+.49*j/(15 if q==2 else 10)),size,.05,.029)
+                        if openhall:
+                            for s0 in [-1,1]:
+                                x0=s0*W/(2*n)
+                                beam('red',x0,-inset,z+H*.432,.163,.39,H*.881)
+                                beam('gilt',x0+s0*.105,-inset+.117,z+H*.432,.025,.11,H*.867)
+                                for j0 in range(2):
+                                    u=x0+s0*(.174+.15*j0)
+                                    beam('wine',u,-inset-.28,z+H*.43,.123,.69,H*.841)
+                                    beam('gilt',u,-inset+.076,z+H*.43,.015,.028,H*.763)
+                            beam('red',0,-.38,z+H*.838,W/n+.23,.41,.21)
                         for a in (.064,.31,.35,.81,.856):beam('red',0,-inset+.108,z+H*a,size,.14,.113)
                     else:
                         for k in range(n):beam('wine',size*(k/n-.5),-inset+.11,z+H*.46,.13,.16,H*.92)
@@ -163,17 +191,28 @@ class Carpenters:
                         def at(t):
                             v=x/max(.0001,ay(t) if side else ax(t))
                             return V(p(side,s,t,v,.023))
-                        n=max(2,round((13 if q==2 else 8)*stop));prev=None
+                        n=max(2,round((ay(0) if not side else A-P)*stop/(.354 if q==2 else .538)));prev=None
                         # Real semicircular cover tiles. Each continuous course bends with the eave.
                         for j in range(n+1):
                             t=j*stop/n
                             r=at(t)
                             edge=[r+V((0,.075*cos(a),.071*sin(a))) if side else r+V((.075*cos(a),0,.071*sin(a))) for a in (0,.76,1.57,2.38,pi)]
                             if prev:
-                                for l in range(4):b.quad(tile,prev[l],prev[l+1],edge[l+1],edge[l])
+                                # The lip of each overlapping cover tile throws a narrow shadow.
+                                if q==2 or (not side and s<0):
+                                    start=[v+V((0,0,.016)) for v in prev]
+                                    for l in range(4):b.quad(tile,prev[l],prev[l+1],start[l+1],start[l])
+                                else:start=prev
+                                for l in range(4):b.quad(tile,start[l],start[l+1],edge[l+1],edge[l])
                             prev=edge
                         e0=at(0);v=V((s,0,0) if side else (0,s,0))
                         b.rod(tile,e0+v*.039,e0-v*.056,.082,10)
+                        if not side and s<0:
+                            if q==2:
+                                b.rod(tile,e0+v*.058,e0+v*.077,.069,12,.061)
+                                b.rod('green' if tile=='green' else tile,e0+v*.077,e0+v*.089,.033,8)
+                            if i%2==0:pendant(b,e0,side,s)
+                            b.rod('jade',e0-v*.065-V((0,0,.259)),at(min(.29,stop))-V((0,0,.31)),.081,7)
                         if q==2:
                             b.rod(tile,e0+v*.049,e0+v*.064,.049,8)
                             b.rod('jade',e0-v*.13-V((0,0,.29)),at(min(.21,stop))-V((0,0,.3)),.053,6)
@@ -196,6 +235,12 @@ class Carpenters:
                 b.rod(tile if i==0 else 'gold',(0,0,top),(0,0,top+h),r,14,r2);top+=h
         elif not (skirt or scroll):
             b.box(tile,0,0,top+.13,2*P+.18,.4,.34)
+            if q:
+                for j in range(round(2*P/.39)):
+                    u=-P+.16+.39*j
+                    b.box(tile,u,-.201,top+.14,.368,.029,.202)
+                    b.rod(tile,(u,-.204,top+.14),(u,-.236,top+.14),.084,10,.067)
+                b.box(tile,0,0,top+.308,2*P,.48,.056)
             b.rod(tile,(-P,0,top+.39),(P,0,top+.39),.11,10)
             for s in [-1,1]:
                 a=V((P*s,0,top+.12))

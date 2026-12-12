@@ -8,6 +8,7 @@ def camera(i):
     return dict(eye=(x,y,z),aim=(X,Y,Z),lens=F,sun=(S,-.53,A),exposure=-.39-.36*A,water=1.81 if i==61 else .4 if i in [49,53] else 0)
 
 def landscape(i):
+    from botany import Plants
     p=palette()
     for k,c in dict(lime='e4d8ba',peony='c02944',rose='fe95aa',cream='fff4dd',reeds='8a9132',leaf='426e38',
                     grain='c6a347',straw='927043',eau='478565',bronze='725237',lapis='25507a',brick='73332b').items():
@@ -77,19 +78,8 @@ def landscape(i):
             G(x+sign*(w*.48),y-d*.45,x+sign*(w*.48),y+d*.47,z)
             if not openfront:wall(x+4*sign,y-d*.49,x+sign*w*.47,y-d*.49,z)
         if not openfront:H(x,y-d*.49,6.7,3.15,3.16,3,'gallery','tile',0,z)
-    def bed(x,y,rx,ry,h=.84,cols=('rose','cream','peony')):
-        for k in range(int(rx*ry*3.4)+1):
-            xx=x+r(-rx,rx);yy=y+r(-ry,ry)
-            g.tree(xx,yy,1.55,r(.58,1.15)*h,'shrub')
-            for j in range(9):
-                px=xx+r(-.52,.52)*h;py=yy+r(-.41,.41)*h
-                zz=1.56+r(.62,1.07)*h
-                b.rod('leaf',(xx,yy,1.52),(px,py,zz),.011,4)
-                col=choice(cols)
-                for a in range(7):
-                    t=a*tau/7
-                    b.rod(col,(px,py,zz-.038),(px+.071*cos(t),py+.071*sin(t),zz+.045),.024,5,.057)
-                b.rod('grain',(px,py,zz),(px,py,zz+.079),.023,5)
+    plants=Plants(g,p,i)
+    bed=plants.bed
     def bloom(x,y,h=7,k='rose',z=1.5):
         # Cold-season blossoms on a spreading deciduous crown.
         data=g.tree_mesh('oak',True,1)
@@ -102,27 +92,9 @@ def landscape(i):
             blossoms[k]=m
         leaves=link_obj(blossoms[k],'飘花',(x,y,z));leaves.rotation_euler.z=a;leaves.scale=ob.scale
     blossoms={}
-    def lotus(x,y,w,d,n=245):
-        for j in range(n):
-            a=r(0,tau);f=r(.02,1)**.5;px=x+f*cos(a)*w;py=y+f*sin(a)*d
-            z=r(.032,.38);R=r(.15,.43);col=choice(('leaf','moss','eau','leaf'))
-            b.rod('leaf',(px,py,-.15),(px,py,z),.014,4)
-            def point(a):return(px+R*cos(a),py+R*sin(a),z+.047+.075*cos(a*3)+.066*sin(a*.5))
-            for k in range(13):b.push(col,[(px,py,z),point(k*.44),point((k+1)*.44)],[(0,1,2)])
-            if j%6:continue
-            h=r(.5,1.18);b.rod('leaf',(px,py,z),(px,py,h),.014,5)
-            for k in range(13):
-                a=k*2.4;v=V((px,py,h));u=V((.19*cos(a),.19*sin(a),.15))*(1.-k*.045);L=V((.067*sin(a),-.067*cos(a),.0))
-                b.quad('rose' if k<8 else 'cream',v,v+u*.56-L,v+u+V((0,0,k*.011)),v+u*.56+L)
-            b.rod('grain',(px,py,h),(px,py,h+.13),.034,6,.045)
+    lotus=plants.lotus
     def field(x,y,w,d,gold=False):
-        b.box('bank',x,y,.42,w,d,2)
-        for m in range(6):
-            xx=x+w*(m/6-.5)+w/12
-            b.box('grain' if gold else 'reeds',xx,y,1.41,w/6-.39,d-.25,.11)
-            for j in range(int(w*d*1.26)):
-                a=xx+r(-1,1)*(w/12-.22);c=y+r(-1,1)*(d*.5-.14)
-                b.rod(choice(('grain','straw','grain') if gold else ('reeds','grass','leaf')),(a,c,1.42),(a+.21,c-.09,r(1.77,2.12)),.061,3,.016)
+        plants.field(b,x,y,w,d,gold)
     def pagoda(x,y,n=3,z=1.55,s=1):
         for j in range(n):
             w=(6.15-.51*j)*s

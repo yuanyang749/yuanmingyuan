@@ -7,6 +7,7 @@ class Garden:
         self.p=pal;self.cache={}
         self.rng=random.Random(229496)
         self.r=self.rng.uniform
+        self.flora=random.Random(431097)
         self.terrain=Batch(pal)
         self.blades=Batch(pal)
         self.leaf=mat('叶色','ffffff',.74,0,0,vertex=True,foliage=True)
@@ -26,19 +27,27 @@ class Garden:
         wood=Batch(self.p);lv=[];lf=[];lc=[]
         # Spread leaflets over terminal twigs, keeping a darker core and sunlit tips.
         def tuft(at,R,factor):
-            col=rng.choice(cc);n=(137 if fine else 35)
+            col=rng.choice(cc);n=(107 if fine else 44)
             for j in range(n):
                 a=r(0,tau);b=r(-1,1);q=r(.24,.99)**.58
                 t=R*q*sqrt(1-b*b)
                 o=at+V((t*cos(a),t*sin(a),R*b*q*(.38 if p else .81)))
                 la=r(0,tau);sl=r(-.86,.86)
-                size=r(.051,.123)*(1 if fine else 1.65)
+                size=r(.050,.126)*(1 if fine else 1.54)
                 side=V((-sin(la),cos(la),r(-.62,.62)))*size*(.18 if p else .46)
                 along=V((cos(la),sin(la),sl))*size
-                i=len(lv);lv.extend((o-along,o+side,o+along,o-side))
-                lf.append((i,i+1,i+2,i+3))
-                f=factor*r(.63,1.62)*(1+b*.39)
-                lc.extend([(col[0]*f,col[1]*f,col[2]*f,1.)]*4)
+                i=len(lv)
+                f=factor*r(.72,1.67)*(1+b*.34)
+                tint=(col[0]*f,col[1]*f,col[2]*f,1.)
+                if fine:
+                    fold=V((0,0,.13*size))
+                    lv.extend((o-along,o+side*.72-along*.44,o+side*.88+along*.21,o+along-fold,o-side*.88+along*.21,o-side*.72-along*.44))
+                    lf.extend(((i,i+1,i+2,i+3),(i,i+3,i+4,i+5)))
+                    lc.extend([tint]*6)
+                else:
+                    lv.extend((o-along,o+side,o+along,o-side))
+                    lf.append((i,i+1,i+2,i+3))
+                    lc.extend([tint]*4)
             if willow and fine:
                 for j in range(1):
                     a=r(0,tau);w=V((.033*cos(a),.033*sin(a),.019));u=at+9*w
@@ -127,6 +136,19 @@ class Garden:
                 u,k=level[j-1];v,l=level[j]
                 self.terrain.quad('grass' if j<=2 else 'bank',(*edge(a,u),k),(*edge(a,v),l),(*edge(b,v),l),(*edge(b,u),k))
             if i%2==0:
+                for j in range(3):
+                    ratio=self.flora.uniform(.91,.986)
+                    xx,yy=edge(a+self.flora.uniform(-.035,.035),ratio)
+                    z=h*(.92-max(0,ratio-.93)*8.65)-.045
+                    for k in range(17):
+                        angle=self.flora.random()*tau
+                        length=self.flora.uniform(.12,.51)
+                        base=V((xx+.26*cos(angle),yy+.26*sin(angle),z-.076))
+                        side=V((-sin(angle),cos(angle),0))*self.flora.uniform(.007,.018)
+                        tip=base+V((.62*cos(angle),.62*sin(angle),1))*length
+                        mid=base+V((.17*cos(angle),.17*sin(angle),.66))*length
+                        m=self.flora.choice(('grass','moss','grass'))
+                        self.blades.push(m,[base-side,base+side,mid+side*.65,mid-side*.65,tip],[(0,1,2,3),(3,2,4)])
                 x1,y1=edge(a,.994)
                 self.rock(x1,y1,.28,self.r(.48,1.49))
                 if self.rng.random()<.42:self.reeds(x1,y1,.28,self.r(.44,1.51))

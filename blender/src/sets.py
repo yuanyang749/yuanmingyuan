@@ -3,26 +3,14 @@ from architecture import Carpenters
 SHOTS=[
  dict(name='圆明三园',eye=(-185,-2080,1590),aim=(4,-101,0),lens=26.7,sun=(-1,.16,.41),exposure=-.34,water=0),
  dict(name='九洲清晏',eye=(-28,-79,13.4),aim=(-.72,-4,3.45),lens=39,sun=(-.88,-.54,.56),exposure=-.58,water=0),
- dict(name='正大光明',eye=(14,-36,3.15),aim=(0,-3,5.36),lens=32,sun=(-1,-.58,.43),exposure=-.47),
+ dict(name='正大光明',eye=(2.7,-44.1,2.69),aim=(0,-3.3,5.45),lens=30,sun=(-1,-.58,.43),exposure=-.47),
  dict(name='万方安和',eye=(21,-36,89),aim=(0,-2.1,1),lens=28,sun=(-.94,-.37,.7),exposure=-.7,water=0),
  dict(name='蓬岛瑶台',eye=(43,-127,53),aim=(6,-3,3.3),lens=38,sun=(-.81,-.5,.57),exposure=-.6,water=0),
  dict(name='方壶胜境',eye=(-33,-136,15.18),aim=(0,2,9.46),lens=43,sun=(-.83,-.52,.38),exposure=-.39,water=0),
  dict(name='海晏堂',eye=(-6.5,-40.5,4.56),aim=(-.27,-4,5.03),lens=32.5,sun=(.78,-.43,.67),exposure=-.68,water=.50),
  dict(name='涵秋馆',eye=(-22,-64,4.92),aim=(-5,-6,4.47),lens=35,sun=(1,-.48,.285),exposure=-.17,water=0),
 ]
-def plaque(p,words,x,y,z):
-    b=Batch(p)
-    width=5 if len(words)==4 else 4.04
-    b.box('gold',x,y,z,width,.21,1.42)
-    b.box('beam',x,y-.105,z,width-.16,.05,1.28)
-    b.finish('匾框')
-    f=D.curves.new(words,'FONT');f.body=words[::-1]
-    f.font=D.fonts.load(str(WORK/'tablet.ttf') if words=='圓明園' else '/System/Library/Fonts/Supplemental/Songti.ttc')
-    f.align_x='CENTER';f.align_y='CENTER';f.size=1.09;f.space_character=1.04
-    f.extrude=.011;f.bevel_depth=.003
-    f.materials.append(p['gold']);ob=link_obj(f,words,(x,y-.148,z));ob.rotation_euler.x=pi/2
-    C.view_layer.objects.active=ob;ob.select_set(True)
-    bpy.ops.object.convert(target="MESH");ob.select_set(False)
+from ornament import tablet as plaque
 
 def lake(z=0,pond=False):
     m=mat('湖面','1e453a',.053,0)
@@ -71,7 +59,7 @@ def court(g,A,b,p):
     for j in range(29):b.box('white',0,-10.4-j*1.22,.054,6.1,1.207,.102)
     b.box('stone',0,0,.035,39,19.25,.086)
     A.hall(0,0,.08,34,14,6.53,7,'scroll',quality=2)
-    plaque(p,'正大光明',0,-7.51,5.59)
+    plaque(p,'正大光明',0,-3.92,4.225)
     for s in (-1,1):
         A.hall(s*31,-23,.02,23,9,4.63,5,angle=s*pi/2)
         A.hall(s*26,0,.01,15,3.16,3.57,5,'gallery')
@@ -126,7 +114,7 @@ def other(i,g,A,b,p):
         # Main sequence from south to north. The north end of the island faces Houhu.
         for k in range(3):
             A.hall(0,-12.5+20.1*k,1.55,22.8,9.59,4.99,5,'scroll' if k==1 else 'hall','tile',quality=2 if k==0 else 1)
-        plaque(p,'圓明園',0,-17.68,5.55)
+        plaque(p,'圓明園',0,-17.702,5.038)
         for side in (-1,1):
             fence(b,(side*5.2,-26.14),(side*19.97,-26.14),1.53)
             fence(b,(side*19.97,-26.14),(side*19.97,-15.1),1.53,joined=True)

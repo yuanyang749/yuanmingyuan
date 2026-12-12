@@ -2,19 +2,42 @@
 
 ## 本地生成 4K 视频
 
-在支持 Metal 的 Mac 上安装 Blender 5.2、Google Chrome、Node.js 22（含 npm）、Python 3.12 和 FFmpeg（含 ffprobe），并确保系统提供宋体 Songti SC。打开终端执行以下脚本。
-
 ```sh
 git clone https://github.com/yuanyang749/yuanmingyuan.git
 cd yuanmingyuan
 sh render-4k.sh
 ```
 
-[查看完整生成脚本](./render-4k.sh)　·　[在线观看 1080p](https://yuanyang749.github.io/yuanmingyuan/)　·　[直达「坦坦荡荡」](https://yuanyang749.github.io/yuanmingyuan/?chapter=10)
+[查看完整生成脚本](./render-4k.sh)　·　[在线观看 1080p](https://yuanyang749.github.io/yuanmingyuan/)　·　[直达「坦坦荡荡」](https://yuanyang749.github.io/yuanmingyuan/?chapter=10)　·　[海晏堂 · 十二辰](https://yuanyang749.github.io/yuanmingyuan/?chapter=53)
 
-输出为 `grand-tour/Yuanmingyuan-Grand-Tour-4K.mp4`，分辨率 3840 × 2160，24 帧/秒，全长 7 分钟，含双声道配乐与 71 个章节。渲染完成后打开 `grand-tour/Guide.html`，即可在本机按景播放 4K 全片。
+全片 7 分钟，3840 × 2160，24 帧/秒，共 71 章、78 个镜头。生成后可在 `grand-tour/` 打开 `Guide.html` 按景观看，或播放 `Yuanmingyuan-Grand-Tour-4K.mp4`。**4K 成片只保存在本地。** [下载 1080p 全片](https://github.com/yuanyang749/yuanmingyuan/releases/download/tour-v2/Yuanmingyuan-Grand-Tour-1080p.mp4)　·　[查看发布说明](https://github.com/yuanyang749/yuanmingyuan/releases/tag/tour-v2)
 
-脚本在项目内安装依赖、生成地形和模型、渲染底图、合成动画与配乐，并核对帧数和章节。首次安装依赖需要联网。中间文件和成片会占用十余 GB，重复运行会重建同名输出。**4K 视频只保存在本地。** GitHub Pages 使用独立发布的 [1080p 版本](https://github.com/yuanyang749/yuanmingyuan/releases/tag/tour-v1)。
+脚本面向支持 Metal 的 Mac，需安装 Blender 5.2、Google Chrome、Node.js 22 及 npm、Python 3.12、FFmpeg、ffprobe、curl 和宋体 Songti SC。首次运行会安装依赖、下载三幅 Poly Haven 天空图，并校验发布版双语混音。请预留数十 GB 临时空间。重复执行会覆盖同名输出，不同设备、字体和采样会带来细微差异。
+
+## 双语解说
+
+默认播放 **Algenib 普通话男声**。在支持切换音轨的播放器中选择 **English narration**，可听 Kokoro 英语解说。右侧显示园区、景名和说明，左下方的中英字幕已写入画面。浏览器没有音轨菜单时，可下载全片后切换。
+
+[中英解说稿](grand-tour/src/narrative.tsv)　·　[双语字幕](grand-tour/narration/Guide.zh-en.srt)　·　[中文](grand-tour/narration/Guide.zh-Hans.srt)　·　[English](grand-tour/narration/Guide.en.srt)　·　[字幕样式](grand-tour/narration/Guide.zh-en.ass)
+
+[合片脚本](grand-tour/narrate.sh)直接使用 [两条 48 kHz 立体声混音](https://github.com/yuanyang749/yuanmingyuan/releases/download/tour-v2/Yuanmingyuan-Narration.m4a)，均含旁白、配乐与环境声。渲染无需语音服务密钥。配乐与环境声版另存于 `grand-tour/work/Music-4K.mp4`。
+
+<details>
+<summary>重新录制一段普通话旁白</summary>
+
+[录音脚本](grand-tour/src/algenib.py)保留本片的分段、提示词和 Algenib 音色。单独运行它会调用 Vertex AI 并可能产生费用。请在本地配置应用默认凭据和 `GOOGLE_CLOUD_PROJECT`，不要把密钥放进仓库。
+
+例如在仓库根目录执行以下命令，可以试录第 59 至 62 句海晏堂解说。
+
+```sh
+.venv/bin/python -m pip install google-genai==2.33.0
+cd grand-tour
+../.venv/bin/python src/algenib.py 59
+```
+
+干声保存在 `work/algenib/59.wav`。本片按段连读，再依照镜头剪辑停顿、平衡响度，旁白进入时降低配乐。重新生成的语速和停顿会有差异，需按字幕时间重新剪辑和混音。试录不会替换发布版音轨。
+
+</details>
 
 ## 随片读图
 
@@ -22,15 +45,41 @@ sh render-4k.sh
 
 [![《圆明园四十景》三维复原总览](./public/Forty-Views.jpg)](https://yuanyang749.github.io/yuanmingyuan/Forty-Views.jpg)
 
+## 檐下的匾，池畔的钟
+
+- 从正大光明殿敞开的明间望入，黑漆横匾位于内檐。九洲清晏前殿的“圓明園”三字采用竖式。前者参考[故宫博物院刊载的研究](https://www.dpm.org.cn/Uploads/File/2023/02/15/u63ec3acd177b7.pdf#page=9)，后者参考[清史研究所收录的档案研究](https://iqh.ruc.edu.cn/old/qdhjylyjzx/xszl/wxda/b28da7543d124b48957b833abbb765a3.htm)。字体、竖排、角度和雕饰均有推演。
+- 海晏堂从卯兔切到辰龙，再由午马退回正午全景。中间略过了时辰。两侧石阶、贝壳和石台参照[故宫藏《海晏堂西面》](https://www.dpm.org.cn/collection/paint/370850.html)，按[园方解说](https://www.yuanmingyuanpark.cn/cgll/zyjd/ccy/201101/t20110105_231507.html)表现齐喷。龙首和其他生肖均为重新建模，缺乏实物参照的部分采用艺术想象。
+- [分镜表](TREATMENT.md)列出全片运镜与转场。导览中的“细看”可以直接跳到匾额和喷泉特写。
+
+![梁下匾额及海晏堂四机位](public/Tablets-Haiyantang.jpg)
+
+## 修改镜头
+
+在完成全片准备工作后，可以只改一个景点。在 `grand-tour/` 下执行下面的命令可检查海晏堂两个章节，每章取三帧。机位编号与影片章节在 `prep.py` 里对应，51 和 52 章串起 52、82、85、51 四个机位。
+
+```sh
+node render.mjs proof 51,52 1920 0.18,0.62,0.84
+```
+
+如需本地编辑两块匾及海晏堂的 Blender 基础场景，运行 `sh bake.sh model 81,83,52,82,85,51`。文件写入 `models/`。单个 Blender 文件包含静态模型与机位。动态喷流、鱼鸟、枝叶、山景、光色和字幕在后续合成，单独在 Blender 中打开时会与成片不同。
+
+修改模型后先用 `sh bake.sh final 82` 之类的命令重绘对应机位。若改变了西洋楼的程序几何，先运行 `node src/bronze.mjs` 导出外立面和喷口。变更了某一章开头的机位，也要重编前一章的交接画面。最后用 `node render.mjs render 55,51,52` 之类的命令重编受影响的章节，再用 `sh assemble.sh` 封装配乐版，用 `sh narrate.sh` 添加字幕与双语解说。需要 1080p 时，执行 `sh compress-1080p.sh`。
+
+## 源码索引
+
 | 场景或步骤 | 对应源码 |
 | --- | --- |
 | 景点顺序、时长与史料 | [路线表](grand-tour/route.tsv) · [导览文案](grand-tour/src/reading.tsv) · [导览生成器](grand-tour/src/guide.py) |
 | 三园地形与建筑 | [基础场景](blender/src/) · [各景设计](grand-tour/src/designs.py) · [西洋楼](grand-tour/src/europe.py) |
 | 鱼群、喷泉和树叶 | [游鱼](grand-tour/src/goldfish.mjs) · [水面](grand-tour/src/surface.mjs) · [喷泉](grand-tour/src/water.mjs) · [风动](grand-tour/src/wind.mjs) |
 | 逐帧合成、配乐和封装 | [Three.js 渲染](grand-tour/render.mjs) · [配乐](grand-tour/score.py) · [FFmpeg 合片](grand-tour/assemble.sh) |
+| 花草、湖石与天空 | [荷花、牡丹、稻田](grand-tour/src/botany.py) · [草地](grand-tour/src/grass.mjs) · [叠石](grand-tour/src/rockery.py) · [天空图](grand-tour/src/sky_probe.py) |
+| 题签与转场 | [标题](grand-tour/src/titles.mjs) · [转场](grand-tour/src/edit.mjs) · [机位](grand-tour/film.mjs) |
+| 远山与细部 | [山谷和林线](grand-tour/src/hills.py) · [匾额与彩画](blender/src/ornament.py) · [生肖造型](grand-tour/src/zodiac.mjs) · [海晏堂](west.mjs) |
+| 声音与字幕 | [弦乐与打击乐](grand-tour/src/ensemble.py) · [逐镜解说](grand-tour/src/narrative.tsv) · [字幕生成](grand-tour/src/captions.py) · [普通话录音](grand-tour/src/algenib.py) |
 
 ## 站点更新
 
-`public/` 存放网页和小型素材。修改导览模板、路线或文字后，在仓库根目录执行 `python3.12 grand-tour/src/guide.py --pages public`。向 `main` 推送更新后，[GitHub Actions](.github/workflows/pages.yml) 从 Releases 下载 1080p 全片，校验 SHA-256 后连同网页发布。替换在线影片时需同步更新工作流中的版本号和校验值。
+`public/` 存放网页和小型素材。修改导览模板、路线或导览文字后，在仓库根目录执行 `python3.12 grand-tour/src/guide.py --pages public`。向 `main` 推送更新后，[GitHub Actions](.github/workflows/pages.yml) 从 Releases 下载 1080p 全片，校验 SHA-256 后连同网页发布。替换在线影片时需同步更新工作流中的版本号和校验值。修改解说稿后，在已生成路线数据的 `grand-tour/` 目录中执行 `../.venv/bin/python src/captions.py`，重新生成字幕。
 
 鸟瞰平面依据 Kallgan 的 [Yuanmingyuan plan](https://commons.wikimedia.org/wiki/File:Yuanmingyuan_plan.jpg) 简化改绘，并添加地形、建筑和中文标注。改编地图部分沿用 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)。

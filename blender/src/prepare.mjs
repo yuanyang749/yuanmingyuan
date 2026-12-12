@@ -14,12 +14,5 @@ function exportMesh(name,mesh){
   const bytes=[new Uint32Array([g.attributes.position.count,index.length/3]),g.attributes.position.array,g.attributes.color.array,index];
   fs.writeFileSync('work/'+name+'.bin', Buffer.concat(bytes.map(a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength))));
 }
-// Keep adjacent, overlapping pool capstones on different planes in Cycles.
-const facade=fs.readFileSync('../west.mjs','utf8').replace('sin(a),y,13-(7.65+r)','sin(a),y+.001*(k%2),13-(7.65+r)').replace('return {group,update}', 'return {group,jets}');
-fs.writeFileSync('work/facade.mjs',facade);
-const {west}=await import('../work/facade.mjs');
-const {group,jets}=west();
-fs.writeFileSync('work/jets.json',JSON.stringify(jets));
-exportMesh('western',group.children[0]);exportMesh('jets',group.children[1]);
 let boat;barge().traverse(m=>{if(m.isMesh)boat=m});
 exportMesh('boat',boat);

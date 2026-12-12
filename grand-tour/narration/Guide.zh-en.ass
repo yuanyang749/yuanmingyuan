@@ -1,0 +1,247 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: ZH,Songti SC,47,&H00EFFFFF,&H00FFFFFF,&H7311130B,&H73040605,-1,0,0,0,100,100,1,0,1,1.5,2.2,1,110,110,121,1
+Style: EN,Georgia,40,&H00BBE3F7,&H00FFFFFF,&H77090C07,&H65080602,0,0,0,0,100,100,0,0,1,1.1,2.1,1,111,100,68,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.12,0:00:02.83,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:00:00.12,0:00:02.83,ZH,,0,0,0,,{\fad(120,160)}抬头，看檐下的彩画。
+Dialogue: 1,0:00:00.12,0:00:02.83,EN,,0,0,0,,{\fad(120,160)}Look up at the painted eaves.
+Dialogue: 0,0:00:03.21,0:00:08.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:00:03.21,0:00:08.75,ZH,,0,0,0,,{\fad(120,160)}让这册《四十景图》，带我们重游圆明园。
+Dialogue: 1,0:00:03.21,0:00:08.75,EN,,0,0,0,,{\fad(120,160)}The Forty Views take us into the Old Summer Palace.
+Dialogue: 0,0:00:09.12,0:00:12.38,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:00:09.12,0:00:12.38,ZH,,0,0,0,,{\fad(120,160)}黑漆上的金字，从右往左读。
+Dialogue: 1,0:00:09.12,0:00:12.38,EN,,0,0,0,,{\fad(120,160)}Read the gold script from right to left.
+Dialogue: 0,0:00:12.75,0:00:14.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:00:12.75,0:00:14.75,ZH,,0,0,0,,{\fad(120,160)}正大光明。
+Dialogue: 1,0:00:12.75,0:00:14.75,EN,,0,0,0,,{\fad(120,160)}“Upright and Just.”
+Dialogue: 0,0:00:15.12,0:00:19.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:00:15.12,0:00:19.75,ZH,,0,0,0,,{\fad(120,160)}广场之后，便是听政的层层院落。
+Dialogue: 1,0:00:15.12,0:00:19.75,EN,,0,0,0,,{\fad(120,160)}Beyond the square lie the courts of state.
+Dialogue: 0,0:00:20.12,0:00:23.67,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:00:20.12,0:00:23.67,ZH,,0,0,0,,{\fad(120,160)}这一带，叫九洲清晏。
+Dialogue: 1,0:00:20.12,0:00:23.67,EN,,0,0,0,,{\fad(120,160)}This is Jiuzhou Qingyan.
+Dialogue: 0,0:00:24.04,0:00:26.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:00:24.04,0:00:26.75,ZH,,0,0,0,,{\fad(120,160)}前殿却题着圆明园。
+Dialogue: 1,0:00:24.04,0:00:26.75,EN,,0,0,0,,{\fad(120,160)}The plaque reads Yuanmingyuan.
+Dialogue: 0,0:00:27.12,0:00:32.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:00:27.12,0:00:32.75,ZH,,0,0,0,,{\fad(120,160)}这里旧称牡丹台。花开时，殿宇浮在花海上。
+Dialogue: 1,0:00:27.12,0:00:32.75,EN,,0,0,0,,{\fad(120,160)}At Peony Terrace, the hall floats on flowers.
+Dialogue: 0,0:00:33.12,0:00:37.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:00:33.12,0:00:37.75,ZH,,0,0,0,,{\fad(120,160)}柳枝一垂，湖岸便有了画框。
+Dialogue: 1,0:00:33.12,0:00:37.75,EN,,0,0,0,,{\fad(120,160)}Willow branches frame the lakeshore.
+Dialogue: 0,0:00:38.12,0:00:42.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:00:38.12,0:00:42.75,ZH,,0,0,0,,{\fad(120,160)}院墙藏进树荫里，屋脊还在。
+Dialogue: 1,0:00:38.12,0:00:42.75,EN,,0,0,0,,{\fad(120,160)}The trees hide the walls but leave the rooflines.
+Dialogue: 0,0:00:43.12,0:00:47.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:00:43.12,0:00:47.75,ZH,,0,0,0,,{\fad(120,160)}隔着一湾水，先看见的是塔尖。
+Dialogue: 1,0:00:43.12,0:00:47.75,EN,,0,0,0,,{\fad(120,160)}Across the water, the pagoda tip appears first.
+Dialogue: 0,0:00:48.12,0:00:54.28,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:00:48.12,0:00:54.28,ZH,,0,0,0,,{\fad(120,160)}夕阳把桥照亮了。看它怎样绕过楼阁。
+Dialogue: 1,0:00:48.12,0:00:54.28,EN,,0,0,0,,{\fad(120,160)}In the evening light, the bridge skirts the hall.
+Dialogue: 0,0:00:55.12,0:01:00.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:00:55.12,0:01:00.75,ZH,,0,0,0,,{\fad(120,160)}杏花一直开到菜畦边。
+Dialogue: 1,0:00:55.12,0:01:00.75,EN,,0,0,0,,{\fad(120,160)}Apricot blossoms reach the vegetable beds.
+Dialogue: 0,0:01:01.12,0:01:06.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:01:01.12,0:01:06.75,ZH,,0,0,0,,{\fad(120,160)}看，鱼游进了白石阶的倒影里。
+Dialogue: 1,0:01:01.12,0:01:06.75,EN,,0,0,0,,{\fad(120,160)}A fish slips into the reflection of the steps.
+Dialogue: 0,0:01:07.12,0:01:11.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:01:07.12,0:01:11.75,ZH,,0,0,0,,{\fad(120,160)}沿廊走几步，墙外便换了一番景色。
+Dialogue: 1,0:01:07.12,0:01:11.75,EN,,0,0,0,,{\fad(120,160)}A few steps along the gallery change the view.
+Dialogue: 0,0:01:12.12,0:01:16.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:01:12.12,0:01:16.75,ZH,,0,0,0,,{\fad(120,160)}长春仙馆，也在圆明园里。
+Dialogue: 1,0:01:12.12,0:01:16.75,EN,,0,0,0,,{\fad(120,160)}Changchun Villa, too, belongs to Yuanmingyuan.
+Dialogue: 0,0:01:17.12,0:01:23.28,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:01:17.12,0:01:23.28,ZH,,0,0,0,,{\fad(120,160)}三十三间水殿曲折相连，湖水穿行其间。
+Dialogue: 1,0:01:17.12,0:01:23.28,EN,,0,0,0,,{\fad(120,160)}Water threads a palace of thirty-three bays.
+Dialogue: 0,0:01:24.12,0:01:29.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:01:24.12,0:01:29.75,ZH,,0,0,0,,{\fad(120,160)}一阵风，桃花从岸上飘到了水里。
+Dialogue: 1,0:01:24.12,0:01:29.75,EN,,0,0,0,,{\fad(120,160)}A breeze carries peach petals out over the water.
+Dialogue: 0,0:01:30.12,0:01:34.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:01:30.12,0:01:34.75,ZH,,0,0,0,,{\fad(120,160)}花木退开，楼前豁然开朗。
+Dialogue: 1,0:01:30.12,0:01:34.75,EN,,0,0,0,,{\fad(120,160)}The trees give way to a broad open space.
+Dialogue: 0,0:01:35.12,0:01:39.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:01:35.12,0:01:39.75,ZH,,0,0,0,,{\fad(120,160)}红墙一转，便到了寺院深处。
+Dialogue: 1,0:01:35.12,0:01:39.75,EN,,0,0,0,,{\fad(120,160)}Follow the red wall into the temple grounds.
+Dialogue: 0,0:01:40.12,0:01:45.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:01:40.12,0:01:45.75,ZH,,0,0,0,,{\fad(120,160)}顺着中轴望去，安佑宫的殿顶层层升高。
+Dialogue: 1,0:01:40.12,0:01:45.75,EN,,0,0,0,,{\fad(120,160)}Successive roofs rise along the shrine’s axis.
+Dialogue: 0,0:01:46.12,0:01:50.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:01:46.12,0:01:50.75,ZH,,0,0,0,,{\fad(120,160)}这座书院，把长廊留给了水岸。
+Dialogue: 1,0:01:46.12,0:01:50.75,EN,,0,0,0,,{\fad(120,160)}A gallery lines the academy’s waterfront.
+Dialogue: 0,0:01:51.12,0:01:55.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:01:51.12,0:01:55.75,ZH,,0,0,0,,{\fad(120,160)}两侧的殿宇，引人望向最后的楼阁。
+Dialogue: 1,0:01:51.12,0:01:55.75,EN,,0,0,0,,{\fad(120,160)}The side halls frame the tower beyond.
+Dialogue: 0,0:01:56.12,0:02:02.28,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:01:56.12,0:02:02.28,ZH,,0,0,0,,{\fad(120,160)}四个院子合在一起，恰好写出一个田字。
+Dialogue: 1,0:01:56.12,0:02:02.28,EN,,0,0,0,,{\fad(120,160)}Four courtyards trace the character {\fnSongti SC\fs36}田{\rEN}, meaning “field.”
+Dialogue: 0,0:02:03.12,0:02:07.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:02:03.12,0:02:07.75,ZH,,0,0,0,,{\fad(120,160)}稻穗低垂，几乎和远处的屋檐齐平。
+Dialogue: 1,0:02:03.12,0:02:07.75,EN,,0,0,0,,{\fad(120,160)}The rice bends level with the distant eaves.
+Dialogue: 0,0:02:08.12,0:02:12.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:02:08.12,0:02:12.75,ZH,,0,0,0,,{\fad(120,160)}敞厅朝向水面，折廊通往院内。
+Dialogue: 1,0:02:08.12,0:02:12.75,EN,,0,0,0,,{\fad(120,160)}The hall faces the lake. A gallery leads inside.
+Dialogue: 0,0:02:13.12,0:02:15.38,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:02:13.12,0:02:15.38,ZH,,0,0,0,,{\fad(120,160)}拨开荷叶，
+Dialogue: 1,0:02:13.12,0:02:15.38,EN,,0,0,0,,{\fad(120,160)}Between the lotus leaves,
+Dialogue: 0,0:02:15.75,0:02:19.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:02:15.75,0:02:19.75,ZH,,0,0,0,,{\fad(120,160)}对岸的水榭，才露出全貌。
+Dialogue: 1,0:02:15.75,0:02:19.75,EN,,0,0,0,,{\fad(120,160)}the waterside pavilion comes into view.
+Dialogue: 0,0:02:20.12,0:02:25.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:02:20.12,0:02:25.75,ZH,,0,0,0,,{\fad(120,160)}稻田一块深，一块浅。秋天有了颜色。
+Dialogue: 1,0:02:20.12,0:02:25.75,EN,,0,0,0,,{\fad(120,160)}Rice fields turn a patchwork of autumn gold.
+Dialogue: 0,0:02:26.12,0:02:30.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:02:26.12,0:02:30.75,ZH,,0,0,0,,{\fad(120,160)}小桥尽头，楼阁从山石间升起。
+Dialogue: 1,0:02:26.12,0:02:30.75,EN,,0,0,0,,{\fad(120,160)}Beyond the bridge, a tower rises from the rocks.
+Dialogue: 0,0:02:31.12,0:02:36.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:02:31.12,0:02:36.75,ZH,,0,0,0,,{\fad(120,160)}再过一道溪桥，田边竟有几户人家。
+Dialogue: 1,0:02:31.12,0:02:36.75,EN,,0,0,0,,{\fad(120,160)}Cross the stream and cottages come into sight.
+Dialogue: 0,0:02:37.12,0:02:41.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:02:37.12,0:02:41.75,ZH,,0,0,0,,{\fad(120,160)}山势起伏，屋脊也跟着错落开来。
+Dialogue: 1,0:02:37.12,0:02:41.75,EN,,0,0,0,,{\fad(120,160)}The roofs rise and fall with the hillside.
+Dialogue: 0,0:02:42.12,0:02:46.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:02:42.12,0:02:46.75,ZH,,0,0,0,,{\fad(120,160)}一条窄桥，把人引到石间的书屋。
+Dialogue: 1,0:02:42.12,0:02:46.75,EN,,0,0,0,,{\fad(120,160)}A narrow bridge leads to a study among the rocks.
+Dialogue: 0,0:02:47.12,0:02:51.17,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:02:47.12,0:02:51.17,ZH,,0,0,0,,{\fad(120,160)}白石台上，三座亭子俯瞰福海。
+Dialogue: 1,0:02:47.12,0:02:51.17,EN,,0,0,0,,{\fad(120,160)}Three pavilions overlook Fuhai Lake.
+Dialogue: 0,0:02:51.54,0:02:53.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:02:51.54,0:02:53.75,ZH,,0,0,0,,{\fad(120,160)}金瓦下的彩画。
+Dialogue: 1,0:02:51.54,0:02:53.75,EN,,0,0,0,,{\fad(120,160)}Gold tiles, painted beams.
+Dialogue: 0,0:02:54.12,0:02:58.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:02:54.12,0:02:58.75,ZH,,0,0,0,,{\fad(120,160)}沿湖再走，小院藏在树石之间。
+Dialogue: 1,0:02:54.12,0:02:58.75,EN,,0,0,0,,{\fad(120,160)}Farther on, trees and rocks shelter a courtyard.
+Dialogue: 0,0:02:59.12,0:03:04.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:02:59.12,0:03:04.75,ZH,,0,0,0,,{\fad(120,160)}风吹动枫叶，也吹皱了楼阁的倒影。
+Dialogue: 1,0:02:59.12,0:03:04.75,EN,,0,0,0,,{\fad(120,160)}The wind stirs both maples and mirrored towers.
+Dialogue: 0,0:03:05.12,0:03:11.28,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:03:05.12,0:03:11.28,ZH,,0,0,0,,{\fad(120,160)}桥把三座岛连在一起，成了传说中的海上仙山。
+Dialogue: 1,0:03:05.12,0:03:11.28,EN,,0,0,0,,{\fad(120,160)}Bridges link three islands, the peaks of legend.
+Dialogue: 0,0:03:12.12,0:03:16.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:03:12.12,0:03:16.75,ZH,,0,0,0,,{\fad(120,160)}从水边往上看，屋舍沿山而建。
+Dialogue: 1,0:03:12.12,0:03:16.75,EN,,0,0,0,,{\fad(120,160)}Houses climb the slope above the water.
+Dialogue: 0,0:03:17.12,0:03:23.28,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:03:17.12,0:03:23.28,ZH,,0,0,0,,{\fad(120,160)}画师为这一景选了冬天。檐上有雪，水还在流。
+Dialogue: 1,0:03:17.12,0:03:23.28,EN,,0,0,0,,{\fad(120,160)}The painters chose winter. The water still flows.
+Dialogue: 0,0:03:24.12,0:03:29.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:03:24.12,0:03:29.75,ZH,,0,0,0,,{\fad(120,160)}走到桥心，恰好有座亭子可以歇脚。
+Dialogue: 1,0:03:24.12,0:03:29.75,EN,,0,0,0,,{\fad(120,160)}A place to pause, halfway across the bridge.
+Dialogue: 0,0:03:30.12,0:03:35.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:03:30.12,0:03:35.75,ZH,,0,0,0,,{\fad(120,160)}从堂前的月台到船上，只有几步之遥。
+Dialogue: 1,0:03:30.12,0:03:35.75,EN,,0,0,0,,{\fad(120,160)}A few steps lead from terrace to boat.
+Dialogue: 0,0:03:36.12,0:03:40.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:03:36.12,0:03:40.75,ZH,,0,0,0,,{\fad(120,160)}石头遮住亭脚，亭子像从山里长出来的。
+Dialogue: 1,0:03:36.12,0:03:40.75,EN,,0,0,0,,{\fad(120,160)}The pavilion seems to grow out of the rock.
+Dialogue: 0,0:03:41.12,0:03:45.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:03:41.12,0:03:45.75,ZH,,0,0,0,,{\fad(120,160)}在这座亭子里，伸手就快碰到水了。
+Dialogue: 1,0:03:41.12,0:03:45.75,EN,,0,0,0,,{\fad(120,160)}Here, the water is almost within reach.
+Dialogue: 0,0:03:46.12,0:03:52.28,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:03:46.12,0:03:52.28,ZH,,0,0,0,,{\fad(120,160)}透过荷叶数一数，白石桥下有九个桥孔。
+Dialogue: 1,0:03:46.12,0:03:52.28,EN,,0,0,0,,{\fad(120,160)}Count the nine arches between the lotus leaves.
+Dialogue: 0,0:03:53.12,0:03:58.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:03:53.12,0:03:58.75,ZH,,0,0,0,,{\fad(120,160)}长廊串起两排院落。《四十景图》在这里合上了。
+Dialogue: 1,0:03:53.12,0:03:58.75,EN,,0,0,0,,{\fad(120,160)}Two rows of courtyards complete the Forty Views.
+Dialogue: 0,0:03:59.12,0:04:03.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:03:59.12,0:04:03.75,ZH,,0,0,0,,{\fad(120,160)}越过福海，向东便是长春园。
+Dialogue: 1,0:03:59.12,0:04:03.75,EN,,0,0,0,,{\fad(120,160)}East of Fuhai lies the Garden of Eternal Spring.
+Dialogue: 0,0:04:04.12,0:04:09.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:04:04.12,0:04:09.75,ZH,,0,0,0,,{\fad(120,160)}从宫门前的水面，望向澹怀堂。
+Dialogue: 1,0:04:04.12,0:04:09.75,EN,,0,0,0,,{\fad(120,160)}Look across the water to Danhuai Hall.
+Dialogue: 0,0:04:10.12,0:04:16.27,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:04:10.12,0:04:16.27,ZH,,0,0,0,,{\fad(120,160)}两层圆台托起三层楼阁，四角各有一座小亭。
+Dialogue: 1,0:04:10.12,0:04:16.27,EN,,0,0,0,,{\fad(120,160)}A three-storey tower rises from two round terraces.
+Dialogue: 0,0:04:17.12,0:04:21.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:04:17.12,0:04:21.75,ZH,,0,0,0,,{\fad(120,160)}经过含经堂，后面就是淳化轩。
+Dialogue: 1,0:04:17.12,0:04:21.75,EN,,0,0,0,,{\fad(120,160)}Behind Hanjing Hall stands Chunhua Pavilion.
+Dialogue: 0,0:04:22.12,0:04:26.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:04:22.12,0:04:26.75,ZH,,0,0,0,,{\fad(120,160)}两侧廊壁上，曾嵌着刻在石上的书法。
+Dialogue: 1,0:04:22.12,0:04:26.75,EN,,0,0,0,,{\fad(120,160)}Stone panels of calligraphy once lined the walls.
+Dialogue: 0,0:04:27.12,0:04:32.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:04:27.12,0:04:32.75,ZH,,0,0,0,,{\fad(120,160)}桥每转一个弯，眼前就换一幅画。
+Dialogue: 1,0:04:27.12,0:04:32.75,EN,,0,0,0,,{\fad(120,160)}Each bend in the bridge reveals another view.
+Dialogue: 0,0:04:33.12,0:04:38.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:04:33.12,0:04:38.75,ZH,,0,0,0,,{\fad(120,160)}虹桥两端，都藏进了层叠的山石里。
+Dialogue: 1,0:04:33.12,0:04:38.75,EN,,0,0,0,,{\fad(120,160)}Both ends of Rainbow Bridge vanish into the rocks.
+Dialogue: 0,0:04:39.12,0:04:43.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:04:39.12,0:04:43.75,ZH,,0,0,0,,{\fad(120,160)}这座如园，取意于南京的瞻园。
+Dialogue: 1,0:04:39.12,0:04:43.75,EN,,0,0,0,,{\fad(120,160)}Nanjing’s Zhan Garden inspired this retreat.
+Dialogue: 0,0:04:44.12,0:04:48.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:04:44.12,0:04:48.75,ZH,,0,0,0,,{\fad(120,160)}从桥头抬眼，石阶一直通到殿前。
+Dialogue: 1,0:04:44.12,0:04:48.75,EN,,0,0,0,,{\fad(120,160)}Stone steps lead from the bridge to the hall.
+Dialogue: 0,0:04:49.12,0:04:55.27,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:04:49.12,0:04:55.27,ZH,,0,0,0,,{\fad(120,160)}听，水声近了。弧形长廊里，围着一池喷泉。
+Dialogue: 1,0:04:49.12,0:04:55.27,EN,,0,0,0,,{\fad(120,160)}Listen. A curved gallery cradles a fountain.
+Dialogue: 0,0:04:56.12,0:05:01.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:04:56.12,0:05:01.75,ZH,,0,0,0,,{\fad(120,160)}亭子就在眼前。哪条路能走到那里？
+Dialogue: 1,0:04:56.12,0:05:01.75,EN,,0,0,0,,{\fad(120,160)}Which path through the maze leads to the pavilion?
+Dialogue: 0,0:05:02.12,0:05:06.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:05:02.12,0:05:06.75,ZH,,0,0,0,,{\fad(120,160)}清代铜版画，留下了方外观的模样。
+Dialogue: 1,0:05:02.12,0:05:06.75,EN,,0,0,0,,{\fad(120,160)}A Qing engraving shows how this building looked.
+Dialogue: 0,0:05:07.12,0:05:10.83,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:05:07.12,0:05:10.83,ZH,,0,0,0,,{\fad(120,160)}海晏堂前，流水也能报时。
+Dialogue: 1,0:05:07.12,0:05:10.83,EN,,0,0,0,,{\fad(120,160)}At Haiyan Hall, water tells the time.
+Dialogue: 0,0:05:11.21,0:05:15.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:05:11.21,0:05:15.75,ZH,,0,0,0,,{\fad(120,160)}早晨七点到九点，水从龙口喷出。
+Dialogue: 1,0:05:11.21,0:05:15.75,EN,,0,0,0,,{\fad(120,160)}The dragon spouts from seven to nine each morning.
+Dialogue: 0,0:05:16.12,0:05:18.42,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:05:16.12,0:05:18.42,ZH,,0,0,0,,{\fad(120,160)}午时，轮到马首。
+Dialogue: 1,0:05:16.12,0:05:18.42,EN,,0,0,0,,{\fad(120,160)}Now the horse takes its turn.
+Dialogue: 0,0:05:18.79,0:05:22.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:05:18.79,0:05:22.75,ZH,,0,0,0,,{\fad(120,160)}正午，十二道水柱一齐升起。
+Dialogue: 1,0:05:18.79,0:05:22.75,EN,,0,0,0,,{\fad(120,160)}At noon, all twelve jets rise together.
+Dialogue: 0,0:05:23.12,0:05:29.28,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:05:23.12,0:05:29.28,ZH,,0,0,0,,{\fad(120,160)}看那头鹿。十只猎犬口中的水柱，都朝它追了过去。
+Dialogue: 1,0:05:23.12,0:05:29.28,EN,,0,0,0,,{\fad(120,160)}Ten hounds send jets of water after a single stag.
+Dialogue: 0,0:05:31.12,0:05:35.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:05:31.12,0:05:35.75,ZH,,0,0,0,,{\fad(120,160)}水池对面，石屏前就是观景的座位。
+Dialogue: 1,0:05:31.12,0:05:35.75,EN,,0,0,0,,{\fad(120,160)}Seats by the stone screen face the fountains.
+Dialogue: 0,0:05:36.12,0:05:40.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:05:36.12,0:05:40.75,ZH,,0,0,0,,{\fad(120,160)}向南之前，再看一眼山顶的八角亭。
+Dialogue: 1,0:05:36.12,0:05:40.75,EN,,0,0,0,,{\fad(120,160)}One last look at the hilltop pavilion.
+Dialogue: 0,0:05:41.12,0:05:45.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:05:41.12,0:05:45.75,ZH,,0,0,0,,{\fad(120,160)}秋色里，绮春园的湖岛渐渐展开。
+Dialogue: 1,0:05:41.12,0:05:45.75,EN,,0,0,0,,{\fad(120,160)}The Garden of Elegant Spring unfolds in autumn.
+Dialogue: 0,0:05:46.12,0:05:51.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:05:46.12,0:05:51.75,ZH,,0,0,0,,{\fad(120,160)}道光年间，勤政殿改叫迎晖殿。
+Dialogue: 1,0:05:46.12,0:05:51.75,EN,,0,0,0,,{\fad(120,160)}Under Daoguang, Qinzheng Hall became Yinghui Hall.
+Dialogue: 0,0:05:52.12,0:05:56.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:05:52.12,0:05:56.75,ZH,,0,0,0,,{\fad(120,160)}山门两边，钟楼和鼓楼遥遥相对。
+Dialogue: 1,0:05:52.12,0:05:56.75,EN,,0,0,0,,{\fad(120,160)}Bell and drum towers flank the temple gate.
+Dialogue: 0,0:05:57.12,0:06:02.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:05:57.12,0:06:02.75,ZH,,0,0,0,,{\fad(120,160)}方岛上，是一座方亭。水里，还映着一座。
+Dialogue: 1,0:05:57.12,0:06:02.75,EN,,0,0,0,,{\fad(120,160)}A square pavilion doubles in the water below.
+Dialogue: 0,0:06:03.12,0:06:07.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:06:03.12,0:06:07.75,ZH,,0,0,0,,{\fad(120,160)}嘉庆时的敷春堂，后来又叫永春堂。
+Dialogue: 1,0:06:03.12,0:06:07.75,EN,,0,0,0,,{\fad(120,160)}Fuchun Hall was later renamed Yongchun Hall.
+Dialogue: 0,0:06:08.12,0:06:13.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:06:08.12,0:06:13.75,ZH,,0,0,0,,{\fad(120,160)}凤麟洲的两座岛，由一道曲桥相连。
+Dialogue: 1,0:06:08.12,0:06:13.75,EN,,0,0,0,,{\fad(120,160)}A winding bridge links the two islands.
+Dialogue: 0,0:06:14.12,0:06:19.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:06:14.12,0:06:19.75,ZH,,0,0,0,,{\fad(120,160)}从月台边的倒影，望见临水的含晖楼。
+Dialogue: 1,0:06:14.12,0:06:19.75,EN,,0,0,0,,{\fad(120,160)}Follow the reflection up to the tower by the lake.
+Dialogue: 0,0:06:20.12,0:06:24.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:06:20.12,0:06:24.75,ZH,,0,0,0,,{\fad(120,160)}沿着红墙看，楼阁隐约露出树梢。
+Dialogue: 1,0:06:20.12,0:06:24.75,EN,,0,0,0,,{\fad(120,160)}A tower peeks through trees above the red wall.
+Dialogue: 0,0:06:25.12,0:06:29.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:06:25.12,0:06:29.75,ZH,,0,0,0,,{\fad(120,160)}春天一到，花木便把岸线藏了起来。
+Dialogue: 1,0:06:25.12,0:06:29.75,EN,,0,0,0,,{\fad(120,160)}Spring flowers blur the edge of the shore.
+Dialogue: 0,0:06:30.12,0:06:35.75,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:06:30.12,0:06:35.75,ZH,,0,0,0,,{\fad(120,160)}戏台正对看戏殿，隔着一整座院子。
+Dialogue: 1,0:06:30.12,0:06:35.75,EN,,0,0,0,,{\fad(120,160)}Across the courtyard, the stage faces the audience.
+Dialogue: 0,0:06:36.12,0:06:42.28,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:06:36.12,0:06:42.28,ZH,,0,0,0,,{\fad(120,160)}穿过枫林和廊桥，再去听一处水声。
+Dialogue: 1,0:06:36.12,0:06:42.28,EN,,0,0,0,,{\fad(120,160)}Beyond the maples and the bridge, listen again.
+Dialogue: 0,0:06:43.12,0:06:49.28,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:06:43.12,0:06:49.28,ZH,,0,0,0,,{\fad(120,160)}两殿之间，泉水从石缝里涌出，又轻轻落回池中。
+Dialogue: 1,0:06:43.12,0:06:49.28,EN,,0,0,0,,{\fad(120,160)}Water wells up between rocks and falls softly back.
+Dialogue: 0,0:06:51.12,0:06:56.38,ZH,,0,0,0,,{\an7\pos(0,0)\1c&H0F1106&\1a&H39&\bord0\shad0\blur94\p1\fad(180,220)}m -300 861 l 832 861 b 1210 861 1240 1040 1300 1310 l -300 1310
+Dialogue: 1,0:06:51.12,0:06:56.38,ZH,,0,0,0,,{\fad(120,160)}暮色里，画舫停在了问月楼前。
+Dialogue: 1,0:06:51.12,0:06:56.38,EN,,0,0,0,,{\fad(120,160)}At dusk, our boat rests by Wenyue Tower.

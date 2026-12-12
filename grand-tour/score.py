@@ -2,6 +2,7 @@
 import numpy as np
 from scipy import signal
 from scipy.io import wavfile
+from src.ensemble import play
 
 rate = 48000
 rng = np.random.default_rng(129)
@@ -101,6 +102,7 @@ for j,shot in enumerate(route):
     if i in [34,49,52,61]:continue
     key=roots[(j+j//5)%len(roots)] if i not in (0,68,71,70) else 38
     gain=(.71 if i in (53,51,54,60) else 1)*rng.uniform(.75,1.01)
+    if i in (1,3,23,29,51,53):gain*=.79
     qin(start+.28,key,.83*gain)
     if j%3!=1:qin(start+.55,key+7,.53*gain)
     pat=patterns[(j*5+j//9)%len(patterns)]
@@ -127,6 +129,8 @@ for j,shot in enumerate(route):
             t=times(rng.uniform(.091,.17))
             phase=tau*np.cumsum(base*(1+.14*np.sin(t*23+k)+.026*np.sin(t*87)))/rate
             put(start+1.7+.243*k,.006*np.sin(phase)*np.sin(np.pi*t/t[-1])**2,.68*(-1)**(j//4))
+mix*=.81
+play(mix,rate,put,route)
 print('Instruments complete',flush=True)
 t=times(3.2)
 for channel in range(2):

@@ -35,12 +35,23 @@ for s in [-1,1]:
  G(9.1*s,-10,9.1*s,10,1.59,3.12,3.89)
  T(6.71*s,6.24,9.61,'maple');bed(6.4*s,0,.75,4,1)
  T(16*s,1,12,'amber')
-ob=D.objects['水光'];ob.scale=(.00265,.00242,1);ob.location.z=1.81
-for j in range(72):
- a=tau*j/72; b.box('stone',4.94*cos(a),4.01*sin(a),1.82+.003*(j%2),.64,.51,.46,a+pi/2)
+ob=D.objects['水光']
+pool=[(4.91*cos(j*tau/144),3.98*sin(j*tau/144),1.81) for j in range(144)]
+ob.data=mesh('水池',pool,[tuple(range(144))],[ob.data.materials[0]])
+for j in range(144):
+ u=tau*j/144;v=tau*(j+1)/144
+ def rim(a,w,h):return ((4.94+w)*cos(a),(4.01+w)*sin(a),h)
+ profile=[(-.25,1.5),(-.25,2.018),(-.23,2.04),(.23,2.04),(.25,2.018),(.25,1.5)]
+ for k in range(len(profile)-1):
+  low,high=profile[k:k+2]
+  b.quad('stone',rim(u,*low),rim(u,*high),rim(v,*high),rim(v,*low))
+ if j%3==0:
+  b.quad('plinth',rim(u,-.238,2.041),rim(u,.238,2.041),rim(u+.0014,.238,2.041),rim(u+.0014,-.238,2.041))
 for j in range(35):
  a=r(0,tau);R=r(.3,2.32);g.rock(R*cos(a),R*.69*sin(a),3.1-.44*R,r(.48,1.02))
 g.rock(0,0,3.23,.88)
+from rockery import weather_stones
+weather_stones()
 """)
 take(62,(18,-51,16.42,0,0,4.43,40,-.94,.54),"""
 bank(-16);court(0,1,30,25,True); H(0,6,20.6,8.1,4.77,5,'scroll',q=2)

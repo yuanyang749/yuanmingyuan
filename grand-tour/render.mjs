@@ -25,7 +25,11 @@ const browser=await chromium.launch({channel:'chrome',headless:true,args:['--ena
 try{
  for(const id of ids.split(',').map(Number)){
    const page=await browser.newPage({viewport:{width:960,height:540}});
-   page.on('console',m=>{if(m.type()!=='debug') console.log(m.text())});
+   let shaderError;
+   page.on('console',m=>{
+     if(m.type()!=='debug') console.log(m.text());
+     if(m.type()==='error'&&/SHADER|WebGLProgram|context lost/i.test(m.text()))shaderError=m.text();
+   });
    page.on('pageerror',e=>console.error(e));
    await page.goto('http://127.0.0.1:'+server.address().port+'/');
    const dest='work/'+id;
@@ -68,10 +72,11 @@ try{
     await encoder.flush();encoder.close();send();await writing;
    },{id,W,encode,positions,dest});
    await page.close();
+   if(shaderError)throw Error(shaderError);
    if(encode){
      const r=spawnSync('ffmpeg',['-loglevel','error','-y','-r','24','-i',dest+'.h264','-c','copy','-video_track_timescale','24000',dest+'.mp4'],{stdio:'inherit'});
      if(r.status)throw Error('ffmpeg failed');
      fs.unlinkSync(dest+'.h264');
    }
  }
-}finally{await browser.close();server.close()}
+}finally{await browser.close();server.closeAllConnections();server.close()}

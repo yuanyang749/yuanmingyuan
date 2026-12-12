@@ -2,12 +2,16 @@
 from studio import *
 def buildings(i,g,b,p):
     for k,c in dict(jasper='39716e',ivory='f2e3c8',aqua='8eb7ad',glass='355265',stucco='dec89e',patina='584a2f').items():
-        p[k]=mat(k,c,.41,4,.027,0,.33)
+        p[k]=mat(k,c,.22 if k=='glass' else .48,8,.002 if k=='glass' else .015,.19 if k=='glass' else 0,.23)
     def drum(x,y,z,R,h,m='ivory',n=20,r2=None):
         b.rod(m,(x,y,z),(x,y,z+h),R,n,r2)
     def column(x,y,z,h,r):
         for a,t,j in [(0,.14,1.43),(.14,.11,1.18),(.25,h-.57,.93),(h-.33,.12,1.13),(h-.22,.13,1.39),(h-.09,.09,1.63)]:
-            drum(x,y,z+a,r*j,t,'ivory',16)
+            drum(x,y,z+a,r*j,t,'ivory',24)
+        for k in range(12):
+            a=tau*k/12
+            drum(x+.918*r*cos(a),y+.918*r*sin(a),z+.32,r*.078,h-.78,'ivory',6)
+        for j in [.13,.21,h-.32,h-.18]:drum(x,y,z+j,r*1.365,.051,'stone',24)
     def arc(x,y,z,w,m,depth=.16):
         def pt(a):return(x+w*cos(a),y,z+w*sin(a))
         for j in range(24):b.rod(m,pt(pi*j/24),pt(pi*(j+1)/24),depth,7)
@@ -29,6 +33,9 @@ def buildings(i,g,b,p):
         for a in [0,h/2,h]:
             for t,d in [(.05,.28),(.28,.47),(.42,.27)]:
                 b.box('ivory',x,y+3,z+a+t,w+2*d,6+2*d,.13)
+        for story in [h*.5,h]:
+            for k in range(n*12):
+                b.box('ivory',x-w/2+.15+.3*k,y-.31,z+story-.067,.17,.34,.199)
         for j in range(n):
             X=x+(j+.5-n/2)*3.6
             for H in [z,z+h/2]:
@@ -39,12 +46,24 @@ def buildings(i,g,b,p):
                 for v in [-1,1]:
                     b.box('ivory',X+v*1.04,y-.17,H+h*.27,.13,.3,h*.355)
                     b.box('ivory',X,y-.21,H+h*(.27+.17*v),2.32,.46,.13)
+                b.box('ivory',X,y-.285,H+h*.095,2.51,.47,.113)
+                for side in [-1,1]:
+                    b.box('stone',X+side*.91,y-.178,H+h*.27,.05,.187,h*.345)
+                    for k in range(4):
+                        b.box('ivory',X+side*1.089,y-.266,H+h*(.123+.096*k),.278,.173,.18)
                 if H>z:arc(X,y-.3,H+h*.44,1.045,'ivory',.109)
+            b.box('ivory',X,y-.347,z+h*.934,.31,.33,.26)
+            for side in [-1,1]:
+                for l in range(8):
+                    a=(l+.5)*pi/8
+                    b.rod('ivory',(X+side*.99*cos(a),y-.305,z+h*.94+.99*sin(a)),(X+side*1.18*cos(a),y-.305,z+h*.94+1.18*sin(a)),.055,8,.09)
             swirl(X,y-.38,z+h*.978,.72)
             for ss in [-1,1]:
                 for jj in [-1,1]:b.rod('ivory',(X+jj*1.38,y-.26,z+h*.5),(X+jj*1.04,y-.29,z+h*.5+ss*.29),.069,6)
             if not j:column(X-1.8,y-.44,z,h,.28)
             column(X+1.8,y-.44,z,h,.28)
+        for k in range(n*9):
+            drum(x-w*.5+(k+.5)*w/(n*9),y-.57,z+h+.34,.049,.112,'ivory',8,.071)
         rail(x,y-.32,z+h+.49,w)
         if roof:
             for side in [-1,1]:

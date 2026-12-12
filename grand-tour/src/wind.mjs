@@ -4,14 +4,14 @@ const maple=[[0,1],[.16,.61],[.41,.84],[.33,.55],[.75,.67],[.54,.45],[.63,.42],[
 
 // All twigs, petioles and folded blades are placed in a common 3D frame at the
 // beginning of the take. The new camera moves independently of it.
-export function boughs(scene,id,camera,dist,random){
+export function boughs(scene,id,camera,dist,random,renderer,sunDirection){
  const red=[31,60,61].includes(id), willow=[5,10,18,21,23,39,45,59,68].includes(id);
  const side=[4,10,14,18,23,31,45,60,67].includes(id)?-1:1;
  const group=new T.Group(),depth=dist*(id===61?.45:.28);
  group.position.copy(camera.position).addScaledVector(camera.getWorldDirection(new T.Vector3()),depth);
  group.quaternion.copy(camera.quaternion);
  group.scale.setScalar(depth*Math.tan(camera.fov*PI/360)*camera.aspect);
- scene.add(group);
+ const near=new T.Scene();near.add(group);
  const verts=[],detail=[],tint=[],bend=[],faces=[];
  const V=(x,y,z)=>new T.Vector3(x,y,z);
  function add(p,c,s,h=0,f=0,x=0,y=0){
@@ -30,8 +30,16 @@ export function boughs(scene,id,camera,dist,random){
       if(j)faces.push(n-2,n-1,n,n,n-1,n+1);
     }
  }
- const blade=willow?[[0,0],[-.042,.18],[-.061,.44],[-.052,.68],[0,1],[.05,.68],[.058,.43],[.042,.18]]:
+ const shape=willow?[[0,0],[-.042,.18],[-.061,.44],[-.052,.68],[0,1],[.05,.68],[.058,.43],[.042,.18]]:
  [[0,0],[-.13,.14],[-.21,.36],[-.2,.58],[-.11,.82],[0,1],[.12,.81],[.23,.56],[.21,.34],[.147,.11]];
+ const blade=[];
+ for(let i=0;i<shape.length;i++){
+   const p=shape[i],q=shape[(i+1)%shape.length];
+   for(let k=0;k<5;k++){
+      const t=k/5;
+      blade.push([(p[0]*(1-t)+q[0]*t)*(k%2?.976:1.),p[1]*(1-t)+q[1]*t]);
+   }
+ }
  function leaf(base,ax,s,len){
     const contour=red?maple:blade;
     const twist=random()*1.87-1.07, A=ax.normalize(),X=A.clone().cross(V(0,0,1)).normalize().applyAxisAngle(A,twist),up=X.clone().cross(A);
@@ -41,7 +49,7 @@ export function boughs(scene,id,camera,dist,random){
     const point=(x,y,z)=>base.clone().addScaledVector(A,y*len).addScaledVector(X,x*len).addScaledVector(up,z*len);
     const first=add(point(0,.42,.089),color(c,sun*1.14),s,.42*len,key,0,.42);
     contour.forEach(([x,y],j)=>{
-      const h=.21*y*(1-y)-.089*y*y-.142*Math.abs(x);
+      const h=.24*y*(1-y)-.097*y*y-.205*Math.abs(x)+.13*x*sin(5.*y+key);
       add(point(x,y,h),color(c,sun*(.815+.26*y+.31*x)),s,y*len,key,x,y);
       faces.push(first,first+1+j,first+1+(j+1)%contour.length);
     });
@@ -76,9 +84,9 @@ export function boughs(scene,id,camera,dist,random){
  for(const [k,a] of [['position',verts],['shade',tint],['flex',bend]])geo.setAttribute(k,new T.Float32BufferAttribute(a,3));
  geo.setAttribute('detail',new T.Float32BufferAttribute(detail,2));
  geo.setIndex(faces);
- const mat=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{clock},
+ const mat=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{clock,lightDir:{value:sunDirection.clone().applyQuaternion(group.quaternion.clone().invert())}},
    vertexShader:`
-    uniform float clock;attribute vec3 shade,flex;attribute vec2 detail;varying vec2 q;varying vec3 tint;
+    uniform float clock;attribute vec3 shade,flex;attribute vec2 detail;varying vec3 point;varying vec2 q;varying vec3 tint;
     void main(){
       q=detail; vec3 p=position;
       float phase=clock*2.34-3.4*p.x+1.84*p.y-2.9*p.z;
@@ -87,18 +95,48 @@ export function boughs(scene,id,camera,dist,random){
       float flutter=sin(clock*7.2+flex.z+phase)+.4*sin(clock*11.7+flex.z);
       p+=vec3(.053*bend,.017*bend*bend,.025*bend);
       p+=flex.y*vec3(.11*flutter,.057*flutter,.22*flutter);
-      tint=shade*(.91+.08*gust+.148*flutter);
+      point=p;tint=shade*(.95+.047*gust+.053*flutter);
       gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
     }`,
-    fragmentShader:`varying vec3 tint;varying vec2 q;
+    fragmentShader:`varying vec3 tint,point;varying vec2 q;uniform vec3 lightDir;
       void main(){
-        float rib=1.-smoothstep(.003,.013,abs(q.x));
-        float veins=pow(max(0.,cos(54.*(q.y-.85*abs(q.x)))),7.);
-        float gain=step(.02,q.y)*(.19*rib+.066*veins);
-        gl_FragColor=vec4(tint*(1.+gain),1.);
+        vec3 n=normalize(cross(dFdx(point),dFdy(point)));
+        float lit=dot(n,lightDir);
+        float rib=1.-smoothstep(.001,.007,abs(q.x+.003*sin(q.y*4.)));
+        float veins=pow(max(0.,cos(72.*(q.y-.72*abs(q.x)-q.x*q.x))),8.);
+        float gain=step(.01,q.y)*(.21*rib+.104*veins);
+        float gleam=pow(max(0.,dot(n,normalize(lightDir+vec3(0.,0.,1.)))),27.);
+        vec3 albedo=tint*(.76+.48*abs(lit)+gain);
+        albedo+=vec3(.14,.134,.09)*gleam+vec3(.072,.067,.016)*max(-lit,0.);
+        gl_FragColor=vec4(albedo,1.);
       }`});
  const mesh=new T.Mesh(geo,mat);mesh.frustumCulled=false;group.add(mesh);
- return t=>{clock.value=t+id*.46;};
+ // Near leaves fall slightly outside the focal plane. Filter premultiplied
+ // colour and coverage together to avoid a halo around fine twigs.
+ const width=renderer.domElement.width;
+ const aperture=new T.WebGLRenderTarget(width/2,width*9/32,{samples:4});
+ const screen=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+   uniforms:{layer:{value:aperture.texture},blur:{value:1.96/3840}},
+   depthTest:false,depthWrite:false,transparent:true,premultipliedAlpha:true,
+   vertexShader:`varying vec2 uv0;
+     void main(){uv0=uv;gl_Position=vec4(position,1.);}`,
+   fragmentShader:`uniform sampler2D layer;uniform float blur;varying vec2 uv0;
+     void main(){
+       vec2 h=vec2(blur,blur*1.77778);
+       vec4 c=texture2D(layer,uv0)*.28;
+       c+=.18*(texture2D(layer,uv0+h)+texture2D(layer,uv0-h));
+       h.y=-h.y;
+       c+=.18*(texture2D(layer,uv0+h)+texture2D(layer,uv0-h));
+       gl_FragColor=c;
+     }`
+ }));
+ screen.frustumCulled=false;screen.renderOrder=9;scene.add(screen);
+ return t=>{
+   clock.value=t+id*.46;
+   renderer.setRenderTarget(aperture);renderer.setClearColor(0,0);
+   renderer.clear();renderer.render(near,camera);
+   renderer.setRenderTarget(null);renderer.setClearColor(0,1);
+ };
 }
 
 export function drifting(scene,id,camera,dist,random){

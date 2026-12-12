@@ -56,9 +56,9 @@ def prepare(shot,samples,width):
     sky.sun_disc=False
     if hasattr(sky,'aerosol_density'):sky.aerosol_density=1.35
     bg=next(n for n in nt.nodes if n.type=='BACKGROUND')
-    nt.links.new(sky.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=.28
+    nt.links.new(sky.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=.30
     data=D.lights.new('斜阳','SUN');obj=link_obj(data,'斜阳',sun*200);look(obj,(0,0,0))
-    data.energy=5.5 if sun.z>.36 else 4.2;data.angle=.018
+    data.energy=7.8 if sun.z>.36 else 6.0;data.angle=.014
     data.color=(1.,.71+.29*sun.z,.46+.52*sun.z)
     return S
 
@@ -90,6 +90,14 @@ def mat(name,base,rough=.68,scale=2.1,dist=.012,metal=0,variation=.28,vertex=Fal
             bump=create('ShaderNodeBump');bump.inputs['Strength'].default_value=.38;bump.inputs['Distance'].default_value=dist
             wire(noise.outputs[0],bump.inputs['Height']);wire(bump.outputs[0],bs.inputs['Normal'])
     wire(color,bs.inputs['Base Color'])
+    if name in ('red','wine','jade','tile','amber','green','blue','beam','jasper','glass','gold','ivory','aqua'):
+        lacquer = name in ('red','wine','amber','green','jasper','glass')
+        bs.inputs['Coat Weight'].default_value=.32 if lacquer else .13
+        bs.inputs['Coat Roughness'].default_value=.19 if lacquer else .29
+        bs.inputs['Specular IOR Level'].default_value=.41
+    if name in ('gold','gilt','vermilion','ochre','azurite','malachite'):
+        bs.inputs['Emission Color'].default_value=c
+        bs.inputs['Emission Strength'].default_value=.21 if name in ('gold','gilt') else .13
     if foliage:
         bs.inputs['Specular IOR Level'].default_value=.18
         trans=create('ShaderNodeBsdfTranslucent');wire(color,trans.inputs[0])
@@ -100,17 +108,21 @@ def mat(name,base,rough=.68,scale=2.1,dist=.012,metal=0,variation=.28,vertex=Fal
 
 def palette():
     return {k:mat(k,*v) for k,v in {
-       'bark':('473429',.92,4,.052),'red':('872c1e',.42,3,.006,0,.26),
-       'wine':('571e16',.61,4,.006),'wood':('50372a',.69,5,.014),
-       'beam':('133c44',.6,4,.008),'blue':('1b3d59',.6,6,.01),
-       'jade':('216255',.57,4,.01),'gold':('dbaf5d',.37,6,.005,.52),
-       'tile':('494e51',.46,5,.012,0,.43),'amber':('cf8728',.24,3.7,.004,0,.24),
-       'green':('22675d',.28,5,.006),'clay':('635e56',.67,6,.023),
-       'paper':('a0977d',.84,3.4,.008),'shadow':('1a1c1b',.8,0),
-       'stone':('b8b3a4',.83,4.6,.026,0,.34),'white':('ded9ca',.64,3.9,.018),
-       'plinth':('91897a',.89,2.6,.04,0,.48),'rock':('68675a',.92,2.2,.14,0,.82),
-       'moss':('515335',.97,4,.083,0,.72),'grass':('637034',.92,1.3,.086,0,.76),
-       'wet':('555546',.49,3,.065,0,.59),'bank':('79654a',.88,2,.083,0,.62),
+       'bark':('473429',.92,4,.052),'red':('94251b',.33,5,.0035,0,.32),
+       'wine':('682015',.38,5,.004),'wood':('50372a',.69,5,.014),
+       'beam':('12455a',.44,6,.004),'blue':('18375d',.51,8,.003),
+       'jade':('12817a',.43,5,.004),'gold':('eaba61',.285,11,.002,.59),
+       'tile':('38424b',.37,7,.012,0,.38),'amber':('c78221',.24,4.8,.003,0,.16),
+       'green':('166355',.267,5.9,.006),'clay':('635e56',.67,6,.023),
+       'paper':('d5be8a',.68,9,.004),'shadow':('1a1c1b',.8,0),
+       'stone':('b5aea0',.78,9,.023,0,.31),'white':('ded9ca',.64,3.9,.018),
+       'plinth':('91897a',.89,2.6,.04,0,.48),'rock':('6f705f',.92,3,.12,0,.82),
+       'moss':('515335',.97,4,.083,0,.72),'grass':('647632',.84,3.6,.039,0,.84),
+       'wet':('555546',.49,3,.065,0,.59),'bank':('6a593d',.93,3.8,.093,0,.74),
+       'gilt':('dfae59',.285,19,.0016,.57,.18),'vermilion':('992c1c',.38,8,.002,0,.24),
+       'ochre':('bd6424',.4,8,.002,0,.24),'azurite':('1a5184',.48,6,.003,0,.28),
+       'malachite':('26847a',.47,7,.004,0,.26),'pale':('eed7a1',.36,9,.003,0,.18),
+       'ink':('101b24',.4,10,.003,0,.22),'slate':('434441',.76,9,.016),
        'hill':('384b3a',.95,.18,.68,0,.48),
     }.items()}
 
@@ -165,5 +177,21 @@ def import_model(name,at=(0,0,0),angle=0):
         bs=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
         bs.inputs['Transmission Weight'].default_value=.65;bs.inputs['IOR'].default_value=1.333
     g=mesh(name,v.tolist(),idx.tolist(),[m],colors=np.column_stack((c,np.ones(n))))
+    if name=='western':
+        # Separate the patinated metal from the pale masonry.
+        br=mat('铜饰','ffffff',.31,41,.0033,.79,.54,vertex=True)
+        nt=br.node_tree
+        p=next(n for n in nt.nodes if n.type=='BSDF_PRINCIPLED')
+        fine=nt.nodes.new('ShaderNodeTexNoise');fine.inputs['Scale'].default_value=238
+        nt.links.new(nt.nodes.new('ShaderNodeNewGeometry').outputs['Position'],fine.inputs[0])
+        range_=nt.nodes.new('ShaderNodeMapRange')
+        for j,a in enumerate((.22,.71,.21,.405),1):range_.inputs[j].default_value=a
+        nt.links.new(fine.outputs[0],range_.inputs[0]);nt.links.new(range_.outputs[0],p.inputs['Roughness'])
+        g.materials.append(br)
+        col=c[idx[:,0]]
+        bronze=(col[:,0]>.024)&(col[:,0]>col[:,1]*1.2)&(col[:,0]<.48)&(col[:,2]<.11)
+        g.polygons.foreach_set('material_index',bronze.astype('i'))
+        g.polygons.foreach_set('use_smooth',bronze)
+        g.update()
     obj=link_obj(g,name,at);obj.rotation_euler.z=angle
     return obj

@@ -1,3 +1,4 @@
+import {zodiac} from './grand-tour/src/zodiac.mjs';
 import * as T from 'three'
 
 // Western façade, Haiyantang. Layout after the Qianlong engraving and Guo Daiheng.
@@ -11,8 +12,8 @@ export function west() {
   const rand=()=> (seed=seed*16807%2147483647)/2147483647
   // Pack repeated primitive shapes into one solid mesh and one translucent mesh.
   let pos=[], normal=[], color=[], index=[]
-  const cube=new T.BoxGeometry(), ball=new T.SphereGeometry(1,10,7),
-    cylinder=new T.CylinderGeometry(1,1,1,12), taper=new T.CylinderGeometry(.58,1,1,10)
+  const cube=new T.BoxGeometry(), ball=new T.SphereGeometry(1,22,16),
+    cylinder=new T.CylinderGeometry(1,1,1,32), taper=new T.CylinderGeometry(.58,1,1,10)
   const v=V(0,0,0), col=new T.Color(), up=V(0,1,0), matrix=new T.Matrix4(), nm=new T.Matrix3()
   function stamp(g,c,x=0,y=0,z=0,w=1,h=1,d=1,q=new T.Quaternion()) {
     matrix.compose(V(x,y,z),q,V(w,h,d)); nm.getNormalMatrix(matrix)
@@ -177,9 +178,25 @@ export function west() {
       box(stone,p.x,h/2,p.z,.74,h,3.56,-s*a)
       box(cream,p.x,h,p.z,.754,.11,3.61,-s*a)
       for(const d of [0,3.44]) {
+        const edge=arc(s,a,d,h+1.274),next=arc(s,a+.045,d,h+1.142);
+        for(const H of [0,.087]){
+           beam(H?cream:stone,edge.clone().add(V(0,H,0)),next.clone().add(V(0,H,0)),H?.082:.068);
+        }
+        if(i%3){
+           drum(cream,edge.x,h+.948,edge.z,.093,.607);
+           orb(white,edge.x,h+.921,edge.z,.129,.201,.129);
+           drum(cream,edge.x,h+.732,edge.z,.142,.102);
+        }else orb(ochre,edge.x,h+1.39,edge.z,.162,.202,.162);
+        if(d===0&&i%3===1&&i<28){
+           const f=arc(s,a,-.248,h), low=arc(s,a,-.261,h*.49);
+           beam(cream,low,arc(s,a,-.261,h+.32),.087);
+           const t=arc(s,a+.138,-.254,h);
+           tube(white,[f,arc(s,a+.074,-.263,h-.731),V(t.x,h-.377,t.z)],.067);
+           orb(cream,f.x,h-.156,f.z,.183,.216,.159);
+        }
         const f=arc(s,a,d,h)
         box(cream,f.x,h+.23,f.z,.73,.52,.39,-s*a)
-        box(white,f.x,h+.54,f.z,.73,.13,.48,-s*a)
+        box(white,f.x,h+.54,f.z,.784,.136,.49,-s*a)
         if(i%3===0) {
           drum(stone,f.x,h+.75,f.z,.22,.4)
           drum(white,f.x,h+.92,f.z,.39,.18)
@@ -190,13 +207,35 @@ export function west() {
       }
     }
   }
+
+  // Carved panel borders, mouldings and the low relief behind the shell.
+  for(let level=0;level<3;level++) {
+    const w=2.55-.15*level, z=5.154+.07*level;
+    for(const s of [-1,1]) {
+      box(level===1?stone:white,s*w,3.35,z,.114,3.61-.21*level,.151)
+      box(level===1?stone:white,0,3.35+s*(1.79-.105*level),z,2*w,.105,.108)
+    }
+  }
+  for(const side of [-1,1]){
+    for(let j=0;j<4;j++){
+      const d=side*(j*.426+.79), y=3.74-.27*j;
+      tube(cream,[V(0,4.42,5.36),V(d*.54,y-.46,5.26),V(d,y,5.25),V(d*1.02,y+.256,5.25),V(d*.91,y+.19,5.25)],.064);
+      orb(white,d,y+.19,5.23,.105);
+    }
+  }
+  for(let j=0;j<24;j++){
+     const a=PI*j/12;
+     orb(cream,.621*sin(a),4.07+.608*cos(a),5.209,.098,.108,.136)
+  }
+  orb(ochre,0,4.19,5.237,.52,.536,.185);
+  orb(cream,0,4.22,5.327,.381,.412,.178);
   // Pool and perimeter mouldings
   const basin=new T.CylinderGeometry(1,1,1,112)
   stamp(basin,stone,0,.19,13,9.82,.45,7.89)
   for(let k=0;k<108;k++){
     const a=k*2*PI/108
     for(const [r,y,h,c] of [[0,.42,.21,stone],[.05,.58,.14,cream]]) {
-      box(c,(9.57+r)*sin(a),y,13-(7.65+r)*cos(a),.62,h,.47,-a)
+      box(c,(9.57+r)*sin(a),y+.001*(k%2),13-(7.65+r)*cos(a),.62,h,.47,-a)
     }
   }
   for(const [y,r,h] of [[.47,1.12,.23],[.72,.79,.31],[.97,.54,.26],[1.17,.83,.19],[1.31,1.03,.14]])
@@ -210,27 +249,16 @@ export function west() {
   }
   // Robed animal-headed bronze figures facing inwards.
   for(const s of [-1,1])for(let i=0;i<6;i++) {
-    const a=.39+i*.219,x=s*8.93*sin(a),z=13-7.2*cos(a),
+    const x=s*(3.24+i*1.1),z=6.45+i*1.27,
       rot=Math.atan2(-x,13-z), beast=i*2+(s<0?1:0)
     const local=(u,y,d)=>V(x+u*cos(rot)+d*sin(rot),y,z-u*sin(rot)+d*cos(rot))
-    for(const [y,r,h] of [[.64,.68,.49],[1.01,.48,.36],[1.23,.63,.15]])
+    for(const [y,r,h] of [[.64,.68,.49],[.917,.611,.087],[1.019,.498,.185],[1.139,.547,.066],[1.18,.586,.05],[1.255,.64,.10]])
       box(cream,x,y,z,r*2,h,r*1.6,rot)
-    stamp(taper,bronze,x,1.79,z,.48,.98,.45)
-    orb(bronze,x,2.27,z,.34,.21,.32)
-    orb(bronze,x,2.59,z,.29,.31,.29)
-    const nose=local(0,2.55,.235)
-    orb(0x705844,nose.x,nose.y,nose.z,.177,.14,.18)
-    for(const side of [-1,1]) {
-      const p=local(.22*side,1.57,.28)
-      orb(bronze,p.x,p.y,p.z,.216,.235,.225)
-      beam(bronze,local(.31*side,2.27,0),local(.39*side,1.78,.32),.126)
-      beam(bronze,local(.39*side,1.78,.32),local(.14*side,1.85,.42),.126)
-      const ear=[.17,.26,.12,.48,.26,.03,.24,.12,.09,.24,.16,.15][beast]
-      beam(bronze,local(.13*side,2.74,0),local(.29*side,2.82+ear,0),.11,taper)
-      if([1,4,7].includes(beast))
-        tube(ochre,[local(side*.19,2.77,0),local(side*.45,2.98,0),local(side*.35,3.19,-.18)],.065,7)
-    }
-    jet(local(0,2.52,.35),V(x*.065,1.38,13+(z-13)*.063),2.48+i*.17,.045)
+
+    const {lip,mouth}=zodiac(beast,local,rot,stamp,ball);
+    jet(local(0,mouth,lip*.932),V(x*.055,1.384,13+(z-13)*.061),.408+i*.046,.038);
+    jets.at(-1).beast=beast;
+
   }
   // Stone paving and topiary.
   box(stone,0,.005,12,60,.04,40)
@@ -290,5 +318,5 @@ export function west() {
     points.needsUpdate=true
   }
   update(0)
-  return {group,update}
+  return {group,jets,update}
 }
