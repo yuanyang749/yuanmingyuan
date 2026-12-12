@@ -20,6 +20,8 @@ sh render-4k.sh
 
 从《圆明园四十景图》出发，按图册次序游览四十景，再进入 [长春园](https://yuanyang749.github.io/yuanmingyuan/?chapter=41) 和 [绮春园](https://yuanyang749.github.io/yuanmingyuan/?chapter=58)。每章附景点说明和史料入口。图册、铜版画和文字记载分属不同时期，片中距离、动植物、光照和水流含有艺术推演。
 
+[![《圆明园四十景》三维复原总览](./public/Forty-Views.jpg)](https://yuanyang749.github.io/yuanmingyuan/Forty-Views.jpg)
+
 | 场景或步骤 | 对应源码 |
 | --- | --- |
 | 景点顺序、时长与史料 | [路线表](grand-tour/route.tsv) · [导览文案](grand-tour/src/reading.tsv) · [导览生成器](grand-tour/src/guide.py) |
