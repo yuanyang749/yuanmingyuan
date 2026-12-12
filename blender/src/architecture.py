@@ -1,0 +1,218 @@
+from studio import *
+
+class Carpenters:
+    def __init__(self,pal):
+        self.p=pal
+        self.cache={}
+
+    def hall(self,x,y,z,w,d,h,bays=5,style='hall',tile='tile',angle=0,quality=1):
+        key=(w,d,h,bays,style,tile,quality)
+        if key not in self.cache:
+            b=Batch(self.p)
+            base=min(.86,h*.13)
+            b.box('plinth',0,0,base*.43,w+2.6,d+2.6,.86*base)
+            b.box('stone',0,0,base-.06,w+2.86,d+2.86,.17)
+            for i in range(round(base/.16)):
+                H=base-.16*i
+                b.box('stone',0,-d/2-1.58-i*.35,H*.48-.10,w*.4,.38,H*.96+.20)
+            e=min(2.44,h*.342)
+            pavilion=style=='pavilion'
+            two=style in ('pavilion','tower')
+            bare=style in ('pavilion','gallery','kiosk')
+            self.frame(b,w,d,base,h,bays,bare,quality)
+            self.roof(b,w,d,h,e,tile,'skirt' if two else style,quality)
+            if two:
+                W,D=w*.766,d*.766
+                if pavilion:
+                    lower=h+.62*e
+                    self.frame(b,W,D,lower,h*1.52,bays,True,quality)
+                    self.roof(b,W,D,h*1.52,e*1.09,tile,'kiosk',quality)
+                else:
+                    top=h+1.04*e
+                    b.box('red',0,0,top-.18,W+3.06,D+3.06,.38)
+                    b.box('wood',0,0,top,W+3.28,D+3.28,.13)
+                    self.frame(b,W,D,top,top+h*.88,max(3,bays-2),False,quality)
+                    self.roof(b,W,D,top+h*.88,e*.92,tile,'hall',quality)
+                    for s in [-1,1]:
+                        fence(b,(-W/2-1.4,s*(D/2+1.4)),(W/2+1.4,s*(D/2+1.4)),top,True)
+                        fence(b,(s*(W/2+1.4),-D/2-1.4),(s*(W/2+1.4),D/2+1.4),top,True)
+            self.cache[key]=b.data(style)
+        ob=link_obj(self.cache[key],style,(x,y,z));ob.rotation_euler.z=angle
+        return ob
+
+    def frame(self,b,w,d,z,t,bays,bare,q):
+        H=t-z;R=min(.27,H*.045)
+        b.box('wood',0,0,t+.17,w+.55,d+.55,.35)
+        for flip in (0,1):
+            W,D,n=(d,w,max(1,round(d/(w/bays)))) if flip else (w,d,bays)
+            for sign in (-1,1):
+                def pt(x,p,h):return (sign*(D/2+p),x,h) if flip else (x,sign*(D/2+p),h)
+                def beam(m,x,p,h,L,S,B):b.box(m,*pt(x,p,h),S if flip else L,L if flip else S,B)
+                beam('beam',0,0,t-H*.076,W+2*R,2*R,.151*H)
+                if q:
+                    for a,m in ((.018,'jade'),(.037,'gold'),(.13,'gold'),(.147,'jade')):
+                        beam(m,0,0,t-a*H,W+2.14*R,2.36*R,.022 if m=='gold' else .082)
+                for i in range(n+1):
+                    x=-W/2+i*W/n
+                    if not (flip and i in (0,n)):
+                        b.rod('red',pt(x,0,z),pt(x,0,t),R,16 if q else 7,R*.91)
+                        if q:
+                            b.rod('stone',pt(x,0,z),pt(x,0,z+.18),R*1.51,12)
+                            b.rod('plinth',pt(x,0,z+.18),pt(x,0,z+.32),R*1.5,12,R*1.13)
+                            for k in (.15,.18):b.rod('gold',pt(x,0,t-k*H),pt(x,0,t-k*H+.04),R*1.025,12)
+                    if i==n:continue
+                    mid=x+.5*W/n;span=W/n
+                    if q:
+                        # Stacked bracket arms, tie beams and painted diamond cartouches.
+                        for k in range(max(2,round(span/1.23))):
+                            u=x+k*span/max(2,round(span/1.23))
+                            for l in range(3):
+                                beam(('jade','blue','beam')[l],u,.22+l*.17,t-.08+l*.154,.38+l*.26,.38+l*.19,.157)
+                                beam('red',u,.34+l*.2,t-.057+l*.154,.17,.53,.177)
+                                for s in (-1,1):beam('gold',u+s*(.14+l*.12),.443+l*.099,t-.032+l*.154,.041,.045,.071)
+                        beam('jade',mid,R+.008,t-.084*H,.67*span,.04,.063*H)
+                        if q==2 and not flip and sign<0:
+                            # Pairs of cloud scrolls, roundels and pin-stripes over the lintels.
+                            for sign2 in (-1,1):
+                                beam('gold',mid,R+.026,t-H*(.084+.043*sign2),.83*span,.024,.014)
+                                for k1 in range(2):
+                                    for j1 in (-1,1):
+                                        X=mid+sign2*(.134+.233*k1)*span
+                                        for j in range(17):
+                                            def S(i):
+                                                a=i*.33;rad=(.037-.00166*i)*H
+                                                return pt(X+sign2*rad*1.35*cos(a),R+.056,t-.084*H+j1*(.012*H+rad*.64*sin(a)))
+                                            b.rod('gold' if k1 else 'paper',S(j),S(j+1),.012,4)
+                                for k1 in range(5):
+                                    X=mid+(.406+.016*k1)*sign2*span
+                                    b.rod('gold',pt(X,R+.058,t-.117*H),pt(X,R+.058,t-.052*H),.012,5)
+                            for j1 in range(7):
+                                u=j1*tau/7
+                                b.rod('gold',pt(mid,R+.07,t-.084*H),pt(mid+.154*cos(u),R+.07,t-.084*H+.096*sin(u)),.023,6,.012)
+                        for j in (-1,0,1):
+                            X=mid+j*.245*span
+                            for s in (-1,1):
+                                for a in (-1,1):
+                                    b.rod('gold',pt(X,R+.048,t-H*(.084+.025*a)),pt(X+.079*s*span,R+.048,t-.084*H),.015,4)
+                    if bare:
+                        if q and (sign>0 or flip):
+                            for h in (.25,.87):beam('red',mid,0,z+h,span,.105,.103)
+                            for j in range(1,10):beam('red',x+j*span/10,0,z+.55,.046,.06,.58)
+                        continue
+                if not bare:
+                    inset=min(1.06,.14*D)
+                    size=W-2*inset
+                    beam('shadow',0,-inset-.11,z+H*.46,size+.12,.18,H*.92)
+                    beam('wine',0,-inset,z+H*.17,size,.12,H*.34)
+                    if q:
+                        rows=max(2,round(size/.89));dx=size/rows
+                        beam('paper',0,-inset,z+H*.592,size,.08,H*.502)
+                        for k in range(rows):
+                            cx=(k+.5)*dx-size/2
+                            beam('red',cx-dx*.5,-inset+.085,z+H*.433,.095,.13,H*.867)
+                            beam('red',cx,-inset+.059,z+H*.189,dx*.76,.048,H*.198)
+                            for s in [-1,1]:
+                                beam('gold',cx+dx*.38*s,-inset+.09,z+H*.189,.018,.021,H*.198)
+                                for a in [-1,1]:
+                                    b.rod('gold',pt(cx,-inset+.103,z+H*(.192+.077*a)),pt(cx+.29*s*dx,-inset+.103,z+.192*H),.013,4)
+                            if not flip and sign<0 and q==2:
+                                for a in range(1,6):beam('wood',cx+dx*(a/6-.5),-inset+.069,z+H*.586,.023,.057,H*.48)
+                            else:
+                                for a in [-1,0,1]:beam('wood',cx+dx*a/4,-inset+.069,z+H*.586,.031,.05,H*.48)
+                        for j in range(1,15 if q==2 else 10):
+                            beam('wood',0,-inset+.071,z+H*(.341+.49*j/(15 if q==2 else 10)),size,.05,.029)
+                        for a in (.064,.31,.35,.81,.856):beam('red',0,-inset+.108,z+H*a,size,.14,.113)
+                    else:
+                        for k in range(n):beam('wine',size*(k/n-.5),-inset+.11,z+H*.46,.13,.16,H*.92)
+
+    def roof(self,b,w,d,z,e,tile,kind,q):
+        A,B=w/2+e,d/2+e
+        peak=kind=='kiosk';skirt=kind=='skirt';scroll=kind=='scroll'
+        P=0 if peak else w*.398 if skirt else w*.5-d*.095
+        Q=d*.398 if skirt else 0
+        k=1 if peak or skirt else .525
+        gain=(e*.94 if skirt else B*(.77 if peak else .61))
+        def height(t,u):
+            x=t-3.1*max(t-.84,0)**2 if scroll else t
+            return z+.44+gain*x*(.46+.54*x)+e*(.52 if peak else .29)*abs(u)**8*max(0,1-t/k)**2
+        def ax(t):return A-(A-P)*min(1,t/k)
+        def ay(t):return B-(B-Q)*t
+        def p(side,s,t,u,up=0):
+            return ((s*ax(t),u*ay(t),height(t,u)+up) if side else (u*ax(t),s*ay(t),height(t,u)+up))
+        for s in [-1,1]:
+            for side in [0,1]:
+                limit=k if side else 1
+                segments=12 if q else 4
+                ts=[k*i/segments for i in range(segments+1)]
+                if limit>k:ts+=[k+(1-k)*i/segments for i in range(1,segments+1)]
+                M=28 if q else 8
+                for i in range(M):
+                    u=i*2/M-1;v=u+2/M
+                    for a,c in zip(ts,ts[1:]):
+                        b.quad(tile,p(side,s,a,u),p(side,s,a,v),p(side,s,c,v),p(side,s,c,u))
+                    b.quad(tile,p(side,s,0,u),p(side,s,0,v),p(side,s,0,v,-.125),p(side,s,0,u,-.125))
+                    b.quad('wine',p(side,s,0,u,-.125),p(side,s,0,v,-.125),p(side,s,0,v,-.25),p(side,s,0,u,-.25))
+                    b.quad('wood',p(side,s,0,u,-.25),p(side,s,0,v,-.25),p(side,s,.42,v,-.285),p(side,s,.42,u,-.285))
+                if q:
+                    radius=B if side else A
+                    count=round(radius*2/.226)
+                    for i in range(count):
+                        x=(i+.5)*2*radius/count-radius
+                        stop=min(limit,(B-abs(x))/max(B-Q,.001) if side else (k*(A-abs(x))/(A-P) if abs(x)>P else 1))
+                        if stop<=.001:continue
+                        def at(t):
+                            v=x/max(.0001,ay(t) if side else ax(t))
+                            return V(p(side,s,t,v,.023))
+                        n=max(2,round((13 if q==2 else 8)*stop));prev=None
+                        # Real semicircular cover tiles. Each continuous course bends with the eave.
+                        for j in range(n+1):
+                            t=j*stop/n
+                            r=at(t)
+                            edge=[r+V((0,.075*cos(a),.071*sin(a))) if side else r+V((.075*cos(a),0,.071*sin(a))) for a in (0,.76,1.57,2.38,pi)]
+                            if prev:
+                                for l in range(4):b.quad(tile,prev[l],prev[l+1],edge[l+1],edge[l])
+                            prev=edge
+                        e0=at(0);v=V((s,0,0) if side else (0,s,0))
+                        b.rod(tile,e0+v*.039,e0-v*.056,.082,10)
+                        if q==2:
+                            b.rod(tile,e0+v*.049,e0+v*.064,.049,8)
+                            b.rod('jade',e0-v*.13-V((0,0,.29)),at(min(.21,stop))-V((0,0,.3)),.053,6)
+            if not (skirt or peak):
+                for i in range(10):
+                    t=k+(1-k)*i/10;u=k+(1-k)*(i+1)/10
+                    b.quad('wine',p(1,s,t,-1),p(1,s,t,1),p(1,s,u,1),p(1,s,u,-1))
+            for j in (-1,1):
+                for i in range(12):
+                    r=.147 if q else .12
+                    b.rod(tile,p(0,s,i/12,j,.091),p(0,s,(i+1)/12,j,.091),r,7)
+                if q:
+                    for i in range(5):
+                        base=V(p(0,s,k*(.066+i*.082),j,.237))
+                        b.rod(tile,base,base+V((0,0,.155)),.081,6,.104)
+                        b.rod(tile,base+V((0,0,.155)),base+V((.09*j,.09*s,.28)),.089,7,.022)
+        top=height(1,0)
+        if peak:
+            for i,(r,r2,h) in enumerate([(.43,.25,.26),(.25,.36,.31),(.36,.11,.35),(.13,.011,.41)]):
+                b.rod(tile if i==0 else 'gold',(0,0,top),(0,0,top+h),r,14,r2);top+=h
+        elif not (skirt or scroll):
+            b.box(tile,0,0,top+.13,2*P+.18,.4,.34)
+            b.rod(tile,(-P,0,top+.39),(P,0,top+.39),.11,10)
+            for s in [-1,1]:
+                a=V((P*s,0,top+.12))
+                for X,Z,r,r2 in [(.18,.56,.28,.23),(.16,.96,.23,.156),(-.18,1.21,.16,.069),(-.46,1.2,.073,.012)]:
+                    d=V((s*(P+X),0,top+Z));b.rod(tile,a,d,r,9,r2);a=d
+
+def fence(b,A,B,z,wood=False,joined=False):
+    a,d=V((*A,z)),V((*B,z))-V((*A,z));L=d.length;ang=atan2(d.y,d.x)
+    n=max(2,round(L/1.86));m='red' if wood else 'white'
+    for i in range(n+1):
+        p=a+d*(i/n)
+        if i or not joined:
+            b.box(m,p.x,p.y,p.z+.53,.16,.16,1.06,ang)
+            b.box(m,p.x,p.y,p.z+1.06,.223,.223,.096,ang)
+            b.rod(m,p+V((0,0,1.08)),p+V((0,0,1.25)),.123,8,.061)
+        if i<n:
+            for j in range(1,5):
+                q=p+d*(j/(5*n));b.box(m,q.x,q.y,q.z+.53,.063,.09,.62,ang)
+    p=a+d*.5
+    for h,s in ((.21,.158),(.84,.128)):b.box(m,p.x,p.y,p.z+h,L,s,s,ang)

@@ -28,10 +28,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           movie=Yuanmingyuan-Grand-Tour-1080p.mp4
-          gh release download tour-v1 --repo "$GITHUB_REPOSITORY" --pattern "$movie" --dir public
-          echo "cf2730baa47ff448da480b15d954daf8d70513c856df54a69532412c9c3cdc2a  public/$movie" | sha256sum --check
+          mkdir _site
+          cp public/{index.html,Preview.jpg,Forty-Views.jpg,Changchun-Qichun.jpg,Fish-Detail.mp4} _site/
+          gh release download tour-v1 --repo "$GITHUB_REPOSITORY" --pattern "$movie" --dir _site
+          echo "cf2730baa47ff448da480b15d954daf8d70513c856df54a69532412c9c3cdc2a  _site/$movie" | sha256sum --check
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: public
+          path: _site
       - id: deploy
         uses: actions/deploy-pages@v5

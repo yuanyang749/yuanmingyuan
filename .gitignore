@@ -1,0 +1,28 @@
+# Local environments and credentials
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
+.venv/
+node_modules/
+__pycache__/
+*.log
+.npmrc
+
+# Local render caches, models and masters
+work/
+scenes/
+models/
+stills/
+*.blend*
+*.exr
+*.wav
+*.h264
+*.mov
+*.mp4
+!public/Fish-Detail.mp4
+grand-tour/Guide.html
+grand-tour/NOTES.md
+grand-tour/*.jpg
+grand-tour/*.png
