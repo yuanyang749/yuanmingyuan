@@ -21,7 +21,8 @@ header small{letter-spacing:.06em;color:#dfcc9f}
 .switch button[aria-pressed=true]{background:var(--pine);color:#fffaec}
 header .switch{border-color:#bdad86}
 header .switch button[aria-pressed=true]{background:#f7eed8;color:var(--pine)}
-#audio-choice:not([hidden]){display:flex;justify-content:flex-start;align-items:center;gap:12px;margin:0 0 9px}
+#audio-choice[hidden]{display:none}
+#audio-choice{justify-content:flex-start;align-items:center;gap:12px;margin:0 0 9px}
 #audio-label{font-size:14px;color:#53665c}
 #replay{flex-shrink:0}
 main{display:grid;gap:clamp(18px,2.6vw,52px);grid-template-columns:minmax(0,1fr) clamp(290px,24vw,386px);margin-top:28px}
