@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Fetch and verify the film
+      - name: Prepare the film in both narration languages
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -32,8 +32,20 @@ jobs:
           cp public/{index.html,Preview.jpg,Forty-Views.jpg,Changchun-Qichun.jpg,Tablets-Haiyantang.jpg,Fish-Detail.mp4} _site/
           mkdir _site/narration
           cp grand-tour/narration/Guide.zh-en.srt _site/narration/
-          gh release download tour-v2 --repo "$GITHUB_REPOSITORY" --pattern "$movie" --dir _site
-          echo "4ddba40fa67ea00b0c041fc317fd1a050c1d9ad9f2136de536c903afed0dc246  _site/$movie" | sha256sum --check
+          gh release download tour-v2 --repo "$GITHUB_REPOSITORY" --pattern "$movie" --dir "$RUNNER_TEMP"
+          echo "4ddba40fa67ea00b0c041fc317fd1a050c1d9ad9f2136de536c903afed0dc246  $RUNNER_TEMP/$movie" | sha256sum -c -
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          # Serve one audio track per file so the site's selector works across browsers.
+          for track in 0 1; do
+            output="$movie"
+            if [ "$track" = 1 ]; then output=Yuanmingyuan-Grand-Tour-English-1080p.mp4; fi
+            ffmpeg -v error -nostdin -i "$RUNNER_TEMP/$movie" \
+              -map 0:v:0 -map "0:a:$track" -map_metadata 0 -map_chapters 0 \
+              -c copy -disposition:a:0 default -video_track_timescale 24000 -movflags +faststart "_site/$output"
+          done
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

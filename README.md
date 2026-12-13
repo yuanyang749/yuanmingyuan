@@ -16,7 +16,9 @@ sh render-4k.sh
 
 ## 双语解说
 
-默认播放 **Algenib 普通话男声**。在支持切换音轨的播放器中选择 **English narration**，可听 Kokoro 英语解说。右侧显示园区、景名和说明，左下方的中英字幕已写入画面。浏览器没有音轨菜单时，可下载全片后切换。
+[在线漫游](https://yuanyang749.github.io/yuanmingyuan/)可分别切换界面语言与旁白。页首选择「中文 / English」，播放器上方选择「普通话 / English」。普通话使用 Algenib，英语使用 Kokoro。切换旁白会从当前进度继续，画面左下方始终显示中英字幕。[直接打开英文界面和英文旁白](https://yuanyang749.github.io/yuanmingyuan/?lang=en&voice=en)
+
+下载的 1080p 版和本地生成的 4K 版均含两条音轨，可通过播放器的音轨菜单切换。
 
 [中英解说稿](grand-tour/src/narrative.tsv)　·　[双语字幕](grand-tour/narration/Guide.zh-en.srt)　·　[中文](grand-tour/narration/Guide.zh-Hans.srt)　·　[English](grand-tour/narration/Guide.en.srt)　·　[字幕样式](grand-tour/narration/Guide.zh-en.ass)
 
@@ -80,6 +82,6 @@ node render.mjs proof 51,52 1920 0.18,0.62,0.84
 
 ## 站点更新
 
-`public/` 存放网页和小型素材。修改导览模板、路线或导览文字后，在仓库根目录执行 `python3.12 grand-tour/src/guide.py --pages public`。向 `main` 推送更新后，[GitHub Actions](.github/workflows/pages.yml) 从 Releases 下载 1080p 全片，校验 SHA-256 后连同网页发布。替换在线影片时需同步更新工作流中的版本号和校验值。修改解说稿后，在已生成路线数据的 `grand-tour/` 目录中执行 `../.venv/bin/python src/captions.py`，重新生成字幕。
+`public/` 存放网页和小型素材。修改导览模板、路线或导览文字后，在仓库根目录执行 `python3.12 grand-tour/src/guide.py --pages public`。向 `main` 推送更新后，[GitHub Actions](.github/workflows/pages.yml) 从 Releases 下载 1080p 全片，校验 SHA-256 后，为网页封装两份单音轨影片并一同发布。替换在线影片时需同步更新工作流中的版本号和校验值。修改解说稿后，在已生成路线数据的 `grand-tour/` 目录中执行 `../.venv/bin/python src/captions.py`，重新生成字幕。
 
 鸟瞰平面依据 Kallgan 的 [Yuanmingyuan plan](https://commons.wikimedia.org/wiki/File:Yuanmingyuan_plan.jpg) 简化改绘，并添加地形、建筑和中文标注。改编地图部分沿用 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)。

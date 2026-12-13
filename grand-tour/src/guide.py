@@ -13,7 +13,8 @@ for line in (base/'route.tsv').read_text().splitlines():
     start+=int(length)
 assert start==420
 readings=dict(line.split('\t') for line in (base/'src/reading.tsv').read_text().splitlines())
-assert len(route)==len(readings)==71
+english={i:(name,guide) for i,name,guide in (line.split('\t') for line in (base/'src/reading.en.tsv').read_text().splitlines())}
+assert len(route)==71 and {str(q['id']) for q in route}==readings.keys()==english.keys()
 park='https://www.yuanmingyuanpark.cn/'
 dpm='https://www.dpm.org.cn/'
 album=['四十景图览','https://visualizingcultures.mit.edu/garden_perfect_brightness/ymy1_visnav01.html']
@@ -53,6 +54,35 @@ def links(i):
     if i<49:return [entry[i],history]
     if i<=56:return [bronze,entry.get(i,fountains)]
     return [history]+([entry[i]] if i in entry else [])
+source_names={
+'四十景图览':'Forty Views album',
+'武英殿刻本':'Wuying Hall printed edition',
+'郭黛姮论四十景':'Guo Daiheng on the Forty Views',
+'三园沿革':'History of the Three Gardens',
+'西洋楼铜版画册':'Copperplate album of the Western Palaces',
+'西洋楼水法':'Fountains of the Western Palaces',
+'三园格局底图':'Map of the Three Gardens',
+'正大光明殿':'Zhengda Guangming Hall',
+'九洲清晏':'Jiuzhou Qingyan',
+'御制诗文中的观鱼池':'The fish pond in imperial writings',
+'水殿空间研究':'Study of the water hall layout',
+'田字房发掘':'Excavation of the field-shaped complex',
+'方壶胜境':'Fanghu Shengjing',
+'蓬岛瑶台':'Pengdao Yaotai',
+'图志 · 夹镜鸣琴':'Illustrated gazetteer · Jiajing Mingqin',
+'图志 · 曲院风荷':'Illustrated gazetteer · Lotus at the Winding Courtyard',
+'海岳开襟复原初探':'Study of the Haiyue Kaijin reconstruction',
+'含经堂与淳化轩':'Hanjing Hall and Chunhua Pavilion',
+'延清堂复原研究':'Study of the Yanqing Hall reconstruction',
+'海晏堂与十二生肖':'Haiyantang and the twelve zodiac figures',
+'海晏堂西面':'West facade of Haiyantang',
+'绮春园旧地名考辨':'Historical place names in Qichun Garden',
+'含晖楼图志':'Illustrated gazetteer · Hanhui Tower',
+'正大光明匾考':'Study of the Zhengda Guangming plaque',
+'前殿匾额档案':'Archival record of the front hall plaque',
+'水法与集水盆':'Fountains and the collecting basin',
+'园方景点说明':'Site description from the park',
+}
 def stamp(t):return f'{t//60:02}:{t%60:02}'
 rows=[]
 for n,q in enumerate(route):
@@ -61,12 +91,13 @@ for n,q in enumerate(route):
     q['chapter']=n
     q['guide']=readings[str(i)]
     q['group']=0 if n<=40 else 1 if n<=57 else 2
-    q['links']=links(i)
+    q['links']=[(title,url,source_names[title]) for title,url in links(i)]
+    q['short_en'],q['guide_en']=english[str(i)]
     q['short']={51:'海晏堂 · 十二辰',52:'海晏堂 · 正午',61:'涵秋馆 · 叠石喷泉',0:'三园总览',70:'转入长春园',71:'转入绮春园'}.get(i,q['name'])
     if n in (0,41,58):
         title=['圆明园与四十景','长春园','绮春园'][q['group']]
         rows+=['',f'### {title}','','| 时间 | 景点 | 看片提示与取舍 | 对读 |','|---|---|---|---|']
-    sources=' · '.join(f'[{title}]({url})' for title,url in q['links'])
+    sources=' · '.join(f'[{title}]({url})' for title,url,_ in q['links'])
     rows.append(f"| {q['time']} | {q['short']} | {q['guide']} | {sources} |")
 html=(base/'src/guide.html').read_text().replace('ROUTE_DATA',json.dumps(route,ensure_ascii=False))
 assets=base.parent/'public'
@@ -77,14 +108,14 @@ if pages:
         for name in media:
             shutil.copyfile(assets/name,pages/name)
     output=pages/'index.html'
-    quality='1080p'
-    html=html.replace('src="MOVIE_FILE"', 'src="MOVIE_FILE?v=2"')
-    links='<a href="MOVIE_FILE" download>下载全片 · 1080p</a>'
+    voice_sources={'zh':'Yuanmingyuan-Grand-Tour-1080p.mp4?v=3','en':'Yuanmingyuan-Grand-Tour-English-1080p.mp4'}
+    links='<a href="https://github.com/yuanyang749/yuanmingyuan/releases/download/tour-v2/Yuanmingyuan-Grand-Tour-1080p.mp4" data-en="Download 1080p (both audio tracks)">下载 1080p 双音轨版</a>'
 else:
     for name in media:
         html=html.replace('"'+name+'"','"../public/'+name+'"')
     output=base/'Guide.html'
-    quality='4K'
-    links='<a href="NOTES.md">逐景资料与制作说明</a><a href="MOVIE_FILE">4K 原片</a>'
+    voice_sources={}
+    links='<a href="NOTES.md" data-en="Scene notes and sources (Chinese)">逐景资料与制作说明</a><a href="MOVIE_FILE" data-en="4K film">4K 原片</a>'
+    html=html.replace('可以在播放器上方选择普通话或英语旁白。','在播放器的音轨菜单中选择普通话或英语旁白。').replace('Choose Mandarin or English narration above the player.','Choose Mandarin or English from your player’s audio track menu.')
     (base/'NOTES.md').write_text((base/'src/notes.md').read_text().replace('CHAPTER_TABLE','\n'.join(rows)))
-output.write_text(html.replace('FILM_LINKS',links).replace('MOVIE_FILE',f'Yuanmingyuan-Grand-Tour-{quality}.mp4'))
+output.write_text(html.replace('FILM_LINKS',links).replace('VOICE_SOURCES',json.dumps(voice_sources)).replace('MOVIE_FILE',voice_sources.get('zh','Yuanmingyuan-Grand-Tour-4K.mp4')))
