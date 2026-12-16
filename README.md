@@ -14,6 +14,14 @@ sh render-4k.sh
 
 脚本面向支持 Metal 的 Mac，需安装 Blender 5.2、Google Chrome、Node.js 22 及 npm、Python 3.12、FFmpeg、ffprobe、curl 和宋体 Songti SC。首次运行会安装依赖、下载三幅 Poly Haven 天空图，并校验发布版双语混音。请预留数十 GB 临时空间。重复执行会覆盖同名输出，不同设备、字体和采样会带来细微差异。
 
+## Blender 建筑与园林复原技能 V2.0
+
+[技能源码与使用说明](skills/blender-architectural-restoration/SKILL.md) · [下载安装包](https://raw.githubusercontent.com/yuanyang749/yuanmingyuan/main/skills/blender-architectural-restoration.zip) · [园林组件](skills/blender-architectural-restoration/references/garden.md) · [检查方法](skills/blender-architectural-restoration/references/quality.md)
+
+解压后将含有 SKILL.md 的整个 blender-architectural-restoration 目录放入本机 Codex 技能目录。使用 Blender 5.2.1 测试。独立样殿和四机位水岸示例通过脚本生成，无需下载影片或原工程。制作滑动对比短片另需 FFmpeg 和 ffprobe。示例是制作方法演示，包含艺术推演。
+
+> 使用 $blender-architectural-restoration 生成水岸示例，检查荷花、游鱼、桃枝和林木四个机位。保留可编辑工程，只做数据检查，先不渲染。
+
 ## 双语解说
 
 [在线漫游](https://yuanyang749.github.io/yuanmingyuan/)可分别切换界面语言与旁白。页首选择「中文 / English」，播放器上方选择「普通话 / English」。普通话使用 Algenib，英语使用 Kokoro。切换旁白会从当前进度继续，画面左下方始终显示中英字幕。[直接打开英文界面和英文旁白](https://yuanyang749.github.io/yuanmingyuan/?lang=en&voice=en)
