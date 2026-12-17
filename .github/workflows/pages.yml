@@ -30,6 +30,8 @@ jobs:
           movie=Yuanmingyuan-Grand-Tour-1080p.mp4
           mkdir _site
           cp public/{index.html,Preview.jpg,Forty-Views.jpg,Changchun-Qichun.jpg,Tablets-Haiyantang.jpg,Fish-Detail.mp4} _site/
+          cp -R public/tutorial _site/tutorial
+          cp skills/blender-architectural-restoration.zip _site/tutorial/
           mkdir _site/narration
           cp grand-tour/narration/Guide.zh-en.srt _site/narration/
           gh release download tour-v2 --repo "$GITHUB_REPOSITORY" --pattern "$movie" --dir "$RUNNER_TEMP"
