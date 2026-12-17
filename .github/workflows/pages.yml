@@ -30,6 +30,7 @@ jobs:
           movie=Yuanmingyuan-Grand-Tour-1080p.mp4
           mkdir _site
           cp public/{index.html,Preview.jpg,Forty-Views.jpg,Changchun-Qichun.jpg,Tablets-Haiyantang.jpg,Fish-Detail.mp4} _site/
+          cp -R public/article _site/article
           cp -R public/tutorial _site/tutorial
           cp skills/blender-architectural-restoration.zip _site/tutorial/
           mkdir _site/narration
