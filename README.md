@@ -14,13 +14,17 @@ sh render-4k.sh
 
 脚本面向支持 Metal 的 Mac，需安装 Blender 5.2、Google Chrome、Node.js 22 及 npm、Python 3.12、FFmpeg、ffprobe、curl 和宋体 Songti SC。首次运行会安装依赖、下载三幅 Poly Haven 天空图，并校验发布版双语混音。请预留数十 GB 临时空间。重复执行会覆盖同名输出，不同设备、字体和采样会带来细微差异。
 
-## Blender 建筑与园林复原技能 V2.0
+## Blender 建筑与物体精修 Skill V3.1
 
-[技能源码与使用说明](skills/blender-architectural-restoration/SKILL.md) · [下载安装包](https://raw.githubusercontent.com/yuanyang749/yuanmingyuan/main/skills/blender-architectural-restoration.zip) · [园林组件](skills/blender-architectural-restoration/references/garden.md) · [检查方法](skills/blender-architectural-restoration/references/quality.md)
+[技能源码与使用说明](skills/blender-architectural-restoration/SKILL.md) · [下载安装包](https://raw.githubusercontent.com/yuanyang749/yuanmingyuan/main/skills/blender-architectural-restoration.zip) · [Colab 自动渲染指南](skills/blender-architectural-restoration/references/colab.md) · [园林组件](skills/blender-architectural-restoration/references/garden.md) · [检查方法](skills/blender-architectural-restoration/references/quality.md)
 
-解压后将含有 SKILL.md 的整个 blender-architectural-restoration 目录放入本机 Codex 技能目录。使用 Blender 5.2.1 测试。独立样殿和四机位水岸示例通过脚本生成，无需下载影片或原工程。制作滑动对比短片另需 FFmpeg 和 ffprobe。示例是制作方法演示，包含艺术推演。
+解压后将含有 SKILL.md 的整个 blender-architectural-restoration 目录放入本机 Codex 技能目录。使用 Blender 5.2.1 测试。样殿、四机位水岸和双机位静物示例均可通过脚本生成，无需下载影片或原工程。制作滑动对比短片另需 FFmpeg 和 ffprobe。示例是制作方法演示，包含艺术推演。
 
 > 使用 $blender-architectural-restoration 生成水岸示例，检查荷花、游鱼、桃枝和林木四个机位。保留可编辑工程，只做数据检查，先不渲染。
+
+V3.1 保留了 V3.0 的六种诊断视图和离线案例库，增加了可选的 Colab 云端渲染。默认只在本机工作。授权后，脚本可用指定 GPU 分段渲染 Cycles 动画，逐段下载校验，释放实例，再在本机合成带声音的 MP4。中断后可复用已验收的分段。Skill 免费开源，Colab 可能消耗计算单元。
+
+> 使用 $blender-architectural-restoration 预检我的 Blender 镜头，按每段 48 帧生成 Colab 渲染计划。先核对依赖、帧率和配音长度，不上传，不申请显卡。
 
 ## 双语解说
 
