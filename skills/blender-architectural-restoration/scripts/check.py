@@ -8,6 +8,11 @@ from pathlib import Path
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 
+import sys
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from timeline import shots
+
 D = bpy.data
 
 
@@ -69,24 +74,14 @@ def audit(s):
     bpy.context.window.scene = s
     start, end = s.frame_start, s.frame_end
     assert end >= start
-    starts = sorted(
-        {
-            start,
-            *[
-                m.frame
-                for m in s.timeline_markers
-                if m.camera and start <= m.frame <= end
-            ],
-        }
-    )
     targets = [o for o in s.objects if o.get("support") or o.get("plaque")]
     for o in s.objects:
         if o.type == "MESH" and "root_lock" in o:
             check_roots(o)
     states = []
     warnings = []
-    for a, b in zip(starts, starts[1:] + [end + 1]):
-        for frame in sorted({a, (a + b - 1) // 2, b - 1}):
+    for a, b in shots(s):
+        for frame in sorted({a, (a + b) // 2, b}):
             s.frame_set(frame)
             graph = bpy.context.evaluated_depsgraph_get()
             assert s.camera and s.camera.name in s.objects, (s.name, frame)

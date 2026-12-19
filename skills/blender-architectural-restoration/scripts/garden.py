@@ -62,8 +62,13 @@ def main(dst):
             ),
         ],
     )
+    for obj in s.objects:
+        if obj.type == "MESH":
+            obj["study_group"] = next((key for key,prefix in [
+                ("water",("水面",)), ("fish",("游鱼",)), ("lotus",("花冠","花丝与花药","莲 ·")),
+                ("peach",("桃树",)), ("trees",("垂柳","阔叶"))] if obj.name.startswith(prefix)), "shore")
     shots = [
-        ("荷花", (0.35, -1.10, 0.9), (0, 0, 0.35), 78),
+        ("荷花", (0.35, -1.10, 0.9), (0, 0, 0.32), 70),
         ("游鱼", (0, -1.08, 2.18), (0, -0.46, -0.13), 36),
         ("桃枝", (0.15, 1.02, 2.61), (0.304, 1.751, 2.387), 70),
         ("林木", (1, -16, 3.4), (0, 4, 4.35), 31),
@@ -72,6 +77,7 @@ def main(dst):
         first = 1 + 36 * i
         cam = studio.link_obj(bpy.data.cameras.new(name), name, eye) if i else s.camera
         cam.name = name
+        cam["study_subject"] = ["lotus","fish","peach","trees"][i]
         hall.track(cam, eye, aim, lens, first, first + 35)
         s.timeline_markers.new(name, frame=first).camera = cam
     s.render.filepath = "//frames/"

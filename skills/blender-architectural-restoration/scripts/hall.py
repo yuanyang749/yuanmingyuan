@@ -35,12 +35,13 @@ def main(dst):
     facade.build()
     ground=studio.Batch(p)
     ground.box('stone',0,0,-.16,70,58,.32)
-    ground.finish('庭院 · 样板地面')
+    ground.finish('庭院 · 样板地面')['study_group']='ground'
     lookdev.finishes()
     lookdev.sky(s,1,144)
     light=bpy.data.lights.new('檐下反光','AREA')
     light.energy=269;light.size=9;light.color=(1,.81,.61)
     studio.look(studio.link_obj(light,light.name,(0,-9,1.6)),(0,-3,4))
+    s.camera['study_subject']='hall'
     track(s.camera,cfg['eye'],cfg['aim'],cfg['lens'],1,144)
     s.frame_set(72)
     s.render.filepath='//frames/';s.render.use_stamp_filename=False
