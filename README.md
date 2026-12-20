@@ -16,15 +16,15 @@ sh render-4k.sh
 
 ## Blender 建筑与物体精修 Skill V3.1
 
-[技能源码与使用说明](skills/blender-architectural-restoration/SKILL.md) · [下载安装包](https://raw.githubusercontent.com/yuanyang749/yuanmingyuan/main/skills/blender-architectural-restoration.zip) · [Colab 自动渲染指南](skills/blender-architectural-restoration/references/colab.md) · [园林组件](skills/blender-architectural-restoration/references/garden.md) · [检查方法](skills/blender-architectural-restoration/references/quality.md)
+[技能源码与使用说明](skills/blender-architectural-restoration/SKILL.md) · [下载安装包](https://raw.githubusercontent.com/yuanyang749/yuanmingyuan/main/skills/blender-architectural-restoration.zip) · [光影研习室](skills/blender-architectural-restoration/references/workshop.md) · [园林组件](skills/blender-architectural-restoration/references/garden.md) · [检查方法](skills/blender-architectural-restoration/references/quality.md)
 
 解压后将含有 SKILL.md 的整个 blender-architectural-restoration 目录放入本机 Codex 技能目录。使用 Blender 5.2.1 测试。样殿、四机位水岸和双机位静物示例均可通过脚本生成，无需下载影片或原工程。制作滑动对比短片另需 FFmpeg 和 ffprobe。示例是制作方法演示，包含艺术推演。
 
 > 使用 $blender-architectural-restoration 生成水岸示例，检查荷花、游鱼、桃枝和林木四个机位。保留可编辑工程，只做数据检查，先不渲染。
 
-V3.1 保留了 V3.0 的六种诊断视图和离线案例库，增加了可选的 Colab 云端渲染。默认只在本机工作。授权后，脚本可用指定 GPU 分段渲染 Cycles 动画，逐段下载校验，释放实例，再在本机合成带声音的 MP4。中断后可复用已验收的分段。Skill 免费开源，Colab 可能消耗计算单元。
+在光影研习室里，可以固定机位，依次查看线框、灰模、材质、灯光、环境和最终效果。把两轮诊断图放进离线案例库，拖动分割线就能对比修改前后的细节。
 
-> 使用 $blender-architectural-restoration 预检我的 Blender 镜头，按每段 48 帧生成 Colab 渲染计划。先核对依赖、帧率和配音长度，不上传，不申请显卡。
+> 使用 $blender-architectural-restoration 检查窗前的青釉瓶。固定机位，先用灰模检查瓶口厚度，再对比参考光和原场景灯光下的釉面高光。只输出诊断图和离线对比页。
 
 ## 双语解说
 
