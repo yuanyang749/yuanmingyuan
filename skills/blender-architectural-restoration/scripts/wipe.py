@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: MIT
 """Compare two aligned renders. Python 3 and FFmpeg with libx264."""
 import argparse,base64,mimetypes,subprocess
 from pathlib import Path

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Extract upper-hemisphere radiance for the WebGL environment sampler."""
 import OpenEXR
 import numpy as np

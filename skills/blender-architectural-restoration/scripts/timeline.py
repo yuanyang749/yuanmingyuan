@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Frame boundaries are inclusive. Keep baked data and random seeds fixed on replay."""
 
 

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Individual set plans. Coordinates are in metres, positive Y to the rear of each view."""
 from sets import *
 from math import hypot

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Models for the lotus beds, peonies and rice. All sizes are in metres."""
 from studio import Batch, V, link_obj, mat, mesh, rgb, sin, cos, pi, tau, sqrt
 import random

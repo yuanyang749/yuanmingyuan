@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Decode the delivered edit for the chapter index and review sheets."""
 import json,subprocess
 from pathlib import Path

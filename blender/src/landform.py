@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Turn schematic plan curves into elevation samples in metres for the aerial view."""
 import json
 from pathlib import Path

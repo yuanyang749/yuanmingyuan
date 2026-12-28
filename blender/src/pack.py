@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Read Cycles metric Z and Object Index passes for the GPU camera and lake."""
 import numpy as np
 import sys,OpenEXR

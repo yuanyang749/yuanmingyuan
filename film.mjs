@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Delroy
+// SPDX-License-Identifier: GPL-3.0-or-later
 import {atlas} from './atlas.mjs';
 import * as T from 'three';
 import {build,shots} from './scenes.mjs';

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Delroy
+// SPDX-License-Identifier: GPL-3.0-or-later
 import * as T from 'three';
 const tau=Math.PI*2, C=c=>new T.Color(c);
 const vec=(...a)=>new T.Vector3(...a);

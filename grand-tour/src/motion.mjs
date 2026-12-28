@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Delroy
+// SPDX-License-Identifier: GPL-3.0-or-later
 import {boughs,drifting} from './wind.mjs';
 import * as T from 'three';
 import {cruise} from './cruise.mjs';

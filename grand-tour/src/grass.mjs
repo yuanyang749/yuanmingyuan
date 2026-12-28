@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Delroy
+// SPDX-License-Identifier: GPL-3.0-or-later
 import * as T from 'three';
 
 // Seed fixed groups of blades on the exposed grass of the islands. Resolve

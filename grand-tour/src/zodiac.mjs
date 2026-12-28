@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Delroy
+// SPDX-License-Identifier: GPL-3.0-or-later
 // The 12 figures stand on either side of the shell. u, height, d are local
 // coordinates in metres. d points from the neck toward the receiving vessel.
 import * as T from 'three';

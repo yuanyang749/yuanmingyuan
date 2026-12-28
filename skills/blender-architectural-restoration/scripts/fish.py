@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 from math import pi, tau, cos, sin, atan2
 import math
 from mathutils import Vector

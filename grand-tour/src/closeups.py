@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 cameras={
  80:(1,(-20.84,-14.93,5.176),(-13.1,-8.65,6.965),55),
  81:(1,(-1.83,-14.3,2.672),(0,-3.925,4.04),53),

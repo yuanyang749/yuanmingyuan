@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 import sys,json,time
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))

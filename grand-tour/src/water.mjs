@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Delroy
+// SPDX-License-Identifier: GPL-3.0-or-later
 import * as T from 'three';
 const V=(...p)=>new T.Vector3(...p),{sin,cos,PI,sqrt}=Math;
 const circle=(r,a,y,h)=>V(r*cos(a),y+r*sin(a),h);

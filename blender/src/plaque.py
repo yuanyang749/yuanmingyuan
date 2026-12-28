@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Local font outlines only. No historical autograph is assumed."""
 from pathlib import Path
 from fontTools import subset

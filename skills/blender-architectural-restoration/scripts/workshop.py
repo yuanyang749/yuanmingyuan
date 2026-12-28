@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: MIT
 """Offline CLI for briefs, inspection, estimates and a self-contained static gallery."""
 
 import argparse, hashlib, json, os, shutil, statistics, subprocess, sys

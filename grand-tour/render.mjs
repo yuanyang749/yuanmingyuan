@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Delroy
+// SPDX-License-Identifier: GPL-3.0-or-later
 import {chromium} from 'playwright-core';
 import {createServer} from 'node:http';
 import {once} from 'node:events';

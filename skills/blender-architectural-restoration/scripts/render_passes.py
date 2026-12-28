@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Diagnostic stills only. Run in an isolated Blender process, never save the input."""
 
 from pathlib import Path

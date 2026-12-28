@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Front elevations. Dimensions follow the source bays, extra mouldings are interpretive."""
 from math import sin,cos,tau,pi
 import numpy as np

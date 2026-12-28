@@ -5,6 +5,8 @@ description: 使用 Blender 和 Cycles 从图纸、历史绘画、照片或既�
 
 # 建筑复原与展示 V3.1
 
+[许可说明 / Licensing](LICENSE.md) · [代码许可清单 / Code licenses](CODE-LICENSES.md) · [第三方声明 / Third-party notices](THIRD_PARTY_NOTICES.md)
+
 先确认交付阶段。沿用用户指定的引擎、画幅、时长、历史时期和版本。默认在本地 Blender 工作。无需付费视频服务。
 
 - 只要模型时交付可编辑工程、脚本和检查记录。用户允许预览时按机位出单张检查图。禁止渲染时仅查工程数据。设置动画不等于生成影片。

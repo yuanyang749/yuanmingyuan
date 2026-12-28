@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Animate a dedicated empty at the waterline. Local +X points toward the bow."""
 
 from math import sin, tau

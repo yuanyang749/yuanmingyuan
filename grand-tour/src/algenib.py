@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Optional raw Mandarin takes. The film build uses the already edited audio."""
 import argparse,io,os,wave
 from pathlib import Path

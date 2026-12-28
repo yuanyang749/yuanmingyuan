@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Use the final mixes, including music and ambience, without calling a speech API.
 set -eu
 cd "$(dirname "$0")"

@@ -97,3 +97,13 @@ node render.mjs proof 51,52 1920 0.18,0.62,0.84
 `public/` 存放网页和小型素材。修改导览模板、路线或导览文字后，在仓库根目录执行 `python3.12 grand-tour/src/guide.py --pages public`。向 `main` 推送更新后，[GitHub Actions](.github/workflows/pages.yml) 从 Releases 下载 1080p 全片，校验 SHA-256 后，为网页封装两份单音轨影片并一同发布。替换在线影片时需同步更新工作流中的版本号和校验值。修改解说稿后，在已生成路线数据的 `grand-tour/` 目录中执行 `../.venv/bin/python src/captions.py`，重新生成字幕。
 
 鸟瞰平面依据 Kallgan 的 [Yuanmingyuan plan](https://commons.wikimedia.org/wiki/File:Yuanmingyuan_plan.jpg) 简化改绘，并添加地形、建筑和中文标注。改编地图部分沿用 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)。
+
+## 许可与版权 / License & Copyright
+
+© 2026 Delroy（X: [@Delroy715](https://x.com/Delroy715)）。
+
+本项目采用分层许可：列明的原创程序代码适用 GPL-3.0-or-later，列明的独立工具适用 MIT；原有成片、原创美术及独立文案等非代码作品的自有版权保留。地图改编部分继续采用 CC BY-SA 3.0，其他第三方素材沿用各自许可。详情请见 [许可说明](LICENSE.md)、[代码许可清单](CODE-LICENSES.md) 与 [第三方材料声明](THIRD_PARTY_NOTICES.md)。
+
+欢迎使用、学习和改进明确开源的代码。使用代码生成自己的场景，不因使用该代码而自动要求将自己的作品开源。若需商业使用本项目现成的作品或其他未明确开放的自有材料，可以通过 GitHub Issue 或 X 联系我申请许可。
+
+This repository uses mixed licenses. Listed original program code is GPL-3.0-or-later; listed standalone tools are MIT. Rights in original published films, standalone artwork and prose are reserved, except where otherwise expressly licensed. The adapted map remains CC BY-SA 3.0, and other third-party material retains its own terms. See [Licensing](LICENSE.md), [Code license inventory](CODE-LICENSES.md) and [Third-party notices](THIRD_PARTY_NOTICES.md). For reuse of existing reserved works beyond applicable exceptions or permissions, open an issue or contact [@Delroy715](https://x.com/Delroy715).

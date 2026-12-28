@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 take(57,(-25,-65,26,0,5,4,39,.97,.57),"""
 bank(-28,66);court(0,2,41,30,True)
 base(0,-16,55,9,1.565); H(0,5,21.37,8.14,5.54,5,'hall',q=2)

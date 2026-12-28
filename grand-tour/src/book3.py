@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 take(30,(27,-48,6.7,-1,0,3.76,42,-.88,.4),"""
 bank(-5);quay(18,-10); H(0,-1,13,6.1,4.12,3,'scroll',q=2)
 wall(-9,-4,-10,13);wall(9,-4,11,14); K(-17,0,4.34,a=.26)

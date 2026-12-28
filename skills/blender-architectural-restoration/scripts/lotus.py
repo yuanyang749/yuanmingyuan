@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 import random, wind, numpy as np
 from math import sin, cos, tau, pi, sqrt
 from studio import V, mesh, mat, link_obj, rgb

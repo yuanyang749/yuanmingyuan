@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Ray-traced landscape plates and depth / vegetation / pond passes."""
 import json,sys,time,subprocess
 from pathlib import Path

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Western garden elements after the palace copperplate series."""
 from studio import *
 def buildings(i,g,b,p):
