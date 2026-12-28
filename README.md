@@ -1,5 +1,68 @@
 # 圆明三园 · 画中行
 
+以 Blender 与 Three.js 复原清代圆明、长春、绮春三园的艺术推演：全片 7 分钟，71 章、78 个镜头。除了可复现的完整影片，本项目还提供**可以独立使用的建筑与园林制作 Skill**，适合独立游戏开发者、古建建模与 3D 创作者。
+
+A cinematic reconstruction of the Old Summer Palace and a reusable Blender toolkit for buildings, gardens and cinematic look development. Start with an editable sample scene rather than the full film.
+
+**[在线观看 / Watch the film](https://yuanyang749.github.io/yuanmingyuan/)　·　[下载 Skill V3.1 / Download ZIP](https://raw.githubusercontent.com/yuanyang749/yuanmingyuan/main/skills/blender-architectural-restoration.zip)　·　[许可说明 / Licensing](LICENSE.md)**
+
+[![圆明三园 · 画中行，片头鸟瞰](public/Preview.jpg)](https://yuanyang749.github.io/yuanmingyuan/)
+
+片头为艺术推演，改绘地图部分依据 Kallgan 的 [Yuanmingyuan plan](https://commons.wikimedia.org/wiki/File:Yuanmingyuan_plan.jpg)，沿用 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)。
+
+## 第一次来到这里？ / Start here
+
+| 你想做什么 | 从哪里开始 |
+| --- | --- |
+| 只想看效果 | [直接在线漫游](https://yuanyang749.github.io/yuanmingyuan/)，也可以直达[海晏堂 · 十二辰](https://yuanyang749.github.io/yuanmingyuan/?chapter=53) |
+| 想做自己的建筑、园林或游戏场景 | [下载独立 Skill](https://raw.githubusercontent.com/yuanyang749/yuanmingyuan/main/skills/blender-architectural-restoration.zip)（约 100 KB），按下面的快速步骤生成可编辑 .blend |
+| 想复现整部影片 | 见下方「本地生成 4K 视频」；需支持 Metal 的 Mac 和数十 GB 临时空间 |
+
+如果这些工具对你的创作有帮助，欢迎 Star，也欢迎在 [Issues](https://github.com/yuanyang749/yuanmingyuan/issues) 交流使用经验、分享自己的场景或反馈问题。
+
+## Blender 建筑与物体精修 Skill V3.1
+
+**无需下载原工程或影片。** 独立样例包含五开间样殿、四机位水岸和双机位静物，输出可编辑 Blender 工程；本地生成与数据检查无需付费视频服务、网络调用或 API 密钥。示例是制作方法演示，包含艺术推演。
+
+[下载独立安装包](https://raw.githubusercontent.com/yuanyang749/yuanmingyuan/main/skills/blender-architectural-restoration.zip) · [技能源码与使用说明](skills/blender-architectural-restoration/SKILL.md) · [园林组件](skills/blender-architectural-restoration/references/garden.md) · [光影研习室](skills/blender-architectural-restoration/references/workshop.md) · [检查方法](skills/blender-architectural-restoration/references/quality.md)
+
+[![四机位水岸样例的历史诊断预览：荷花、游鱼、桃枝、林木](public/article/media/18-garden-check.png)](public/article/media/18-garden-check.png)
+
+上图为已有的园林案例预览；建模和数据检查可以先不渲染，待检查通过后再输出静帧。
+
+### 方式 A：在 Codex 中使用
+
+1. 安装 Blender **5.2.1**（项目已测试版本）和 Python 3.10+。
+2. 下载 ZIP 并解压，将整个 `blender-architectural-restoration` 目录（包括 `SKILL.md`、scripts 与 references）放入当前项目的 `.agents/skills/`，或个人技能目录 `~/.agents/skills/`。[Codex 技能安装参考](https://learn.chatgpt.com/docs/build-skills)。
+3. 在目标项目中新建 Codex 会话，输入以下任务：
+
+> 使用 $blender-architectural-restoration 生成水岸示例，检查荷花、游鱼、桃枝和林木四个机位。保留可编辑工程，只做数据检查，先不渲染。
+
+### 方式 B：不使用 Codex，直接在终端生成
+
+以下为 macOS/Linux shell 示例。解压后进入含 `SKILL.md` 的目录，先查看实际 Blender 版本：
+
+```sh
+cd blender-architectural-restoration
+export BLENDER="$(command -v blender || echo /Applications/Blender.app/Contents/MacOS/Blender)"
+"$BLENDER" --version
+python3 scripts/workshop.py doctor
+```
+
+确认使用 **Blender 5.2.1** 后再继续；如果可执行文件在其他位置，手动设置 `BLENDER`。旧版 Blender 4.3.2 实测不支持本项目所需的天空纹理模式（`MULTIPLE_SCATTERING`），遇到该报错请更换到推荐版本。其他 Blender 版本兼容性未逐一验证。
+
+```sh
+mkdir -p demo
+"$BLENDER" -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/garden.py -- "$PWD/demo/waterside.blend"
+"$BLENDER" -b --factory-startup --disable-autoexec "$PWD/demo/waterside.blend" --python-exit-code 1 -P scripts/check.py
+```
+
+第一条 Blender 命令会创建含四个机位的 `demo/waterside.blend`，第二条运行数据检查；两步均不渲染。在 Blender GUI 打开工程并查看终端的检查结果，随后可在副本中调整机位、材质和组件。生成器拒绝覆盖已有文件，重试请换新文件名或新输出目录。制作滑动对比短片另需 FFmpeg 和 ffprobe。
+
+在光影研习室里，可以固定机位，依次查看线框、灰模、材质、灯光、环境和最终效果。把两轮诊断图放进离线案例库，拖动分割线就能对比修改前后的细节。
+
+> 使用 $blender-architectural-restoration 检查窗前的青釉瓶。固定机位，先用灰模检查瓶口厚度，再对比参考光和原场景灯光下的釉面高光。只输出诊断图和离线对比页。
+
 ## 本地生成 4K 视频
 
 ```sh
@@ -13,18 +76,6 @@ sh render-4k.sh
 全片 7 分钟，3840 × 2160，24 帧/秒，共 71 章、78 个镜头。生成后可在 `grand-tour/` 打开 `Guide.html` 按景观看，或播放 `Yuanmingyuan-Grand-Tour-4K.mp4`。**4K 成片只保存在本地。** [下载 1080p 全片](https://github.com/yuanyang749/yuanmingyuan/releases/download/tour-v2/Yuanmingyuan-Grand-Tour-1080p.mp4)　·　[查看发布说明](https://github.com/yuanyang749/yuanmingyuan/releases/tag/tour-v2)
 
 脚本面向支持 Metal 的 Mac，需安装 Blender 5.2、Google Chrome、Node.js 22 及 npm、Python 3.12、FFmpeg、ffprobe、curl 和宋体 Songti SC。首次运行会安装依赖、下载三幅 Poly Haven 天空图，并校验发布版双语混音。请预留数十 GB 临时空间。重复执行会覆盖同名输出，不同设备、字体和采样会带来细微差异。
-
-## Blender 建筑与物体精修 Skill V3.1
-
-[技能源码与使用说明](skills/blender-architectural-restoration/SKILL.md) · [下载安装包](https://raw.githubusercontent.com/yuanyang749/yuanmingyuan/main/skills/blender-architectural-restoration.zip) · [光影研习室](skills/blender-architectural-restoration/references/workshop.md) · [园林组件](skills/blender-architectural-restoration/references/garden.md) · [检查方法](skills/blender-architectural-restoration/references/quality.md)
-
-解压后将含有 SKILL.md 的整个 blender-architectural-restoration 目录放入本机 Codex 技能目录。使用 Blender 5.2.1 测试。样殿、四机位水岸和双机位静物示例均可通过脚本生成，无需下载影片或原工程。制作滑动对比短片另需 FFmpeg 和 ffprobe。示例是制作方法演示，包含艺术推演。
-
-> 使用 $blender-architectural-restoration 生成水岸示例，检查荷花、游鱼、桃枝和林木四个机位。保留可编辑工程，只做数据检查，先不渲染。
-
-在光影研习室里，可以固定机位，依次查看线框、灰模、材质、灯光、环境和最终效果。把两轮诊断图放进离线案例库，拖动分割线就能对比修改前后的细节。
-
-> 使用 $blender-architectural-restoration 检查窗前的青釉瓶。固定机位，先用灰模检查瓶口厚度，再对比参考光和原场景灯光下的釉面高光。只输出诊断图和离线对比页。
 
 ## 双语解说
 
