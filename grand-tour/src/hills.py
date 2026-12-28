@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Render four occluding ridge ranges in cylindrical coordinates, for the distant horizon."""
 from pathlib import Path
 import numpy as np

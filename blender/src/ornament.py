@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Architectural polychromy and built-up mouldings, in local beam coordinates."""
 from studio import *
 

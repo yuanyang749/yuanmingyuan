@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 set -eu
 film=Yuanmingyuan-Grand-Tour-4K.mp4
 ffmpeg -v error -y -threads 3 -ss 179 -t 6 -i "$film" -threads 3 -ss 307 -t 16 -i "$film" -threads 3 -ss 403 -t 8 -i "$film" \

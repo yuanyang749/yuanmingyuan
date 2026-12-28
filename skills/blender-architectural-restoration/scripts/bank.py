@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Procedural bank for a pond with its water plane at zero."""
 
 from math import sin, cos

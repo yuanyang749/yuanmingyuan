@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Procedural materials shared by the first ten sets. Units are metres."""
 import bpy
 

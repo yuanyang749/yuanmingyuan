@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Delroy
+// SPDX-License-Identifier: GPL-3.0-or-later
 import {zodiac} from './grand-tour/src/zodiac.mjs';
 import * as T from 'three'
 

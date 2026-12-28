@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Native Blender helpers. All dimensions are in metres and north is positive Y."""
 from pathlib import Path
 from math import sin,cos,pi,tau,sqrt,atan2,exp

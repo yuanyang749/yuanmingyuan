@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Delroy
+// SPDX-License-Identifier: GPL-3.0-or-later
 import * as T from 'three';
 import {goldfish} from './src/goldfish.mjs';
 import {fountains} from './src/water.mjs';

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Read-only Blender scene audit. Optional object properties are described in quality.md."""
 
 import bpy

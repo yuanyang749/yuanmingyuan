@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Weathered surface of the near fountain stones at Hanqiuguan."""
 from studio import V, D, mat, mesh, sin
 from mathutils import noise

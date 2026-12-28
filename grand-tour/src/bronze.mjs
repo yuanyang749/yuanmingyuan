@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Delroy
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Export the exact same outlet coordinates as the sculpted figures.
 import fs from 'node:fs';
 import {west} from '../../west.mjs';

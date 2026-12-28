@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Fine timber, column and fitting profiles. Local in metres, front towards negative Y."""
 import bpy,numpy as np
 from math import cos,sin,sqrt,pi,tau

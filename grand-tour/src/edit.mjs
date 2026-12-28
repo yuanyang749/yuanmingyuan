@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Delroy
+// SPDX-License-Identifier: GPL-3.0-or-later
 import * as T from 'three';
 
 // The incoming camera has already started tracking during the previous chapter.

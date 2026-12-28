@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Blender/Cycles procedural finishes. Distances in metres, no external maps."""
 import bpy
 from studio import link_obj,look

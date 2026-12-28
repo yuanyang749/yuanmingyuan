@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Delroy
+// SPDX-License-Identifier: GPL-3.0-or-later
 import * as T from 'three';
 import {cruise} from './cruise.mjs';
 const {sin,cos,PI,sqrt}=Math;

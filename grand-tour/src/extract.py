@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 import sys,OpenEXR,numpy as np
 from pathlib import Path
 p=Path(sys.argv[1])

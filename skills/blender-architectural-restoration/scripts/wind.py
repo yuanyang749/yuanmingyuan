@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Native editable, root-anchored deformation. Use matching wave functions for stems and flowers."""
 from math import sin,cos,tau
 import bpy

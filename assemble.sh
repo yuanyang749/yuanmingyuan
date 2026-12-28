@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 set -eu
 mkdir -p work
 # Match the shot lengths and the score, in seconds.

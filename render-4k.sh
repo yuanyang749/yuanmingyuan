@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Build the seven-minute film locally on macOS. No publishing step.
 set -eu
 cd "$(dirname "$0")"

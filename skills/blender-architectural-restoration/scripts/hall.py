@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Build a standalone example in a clean Blender background process. Never render."""
 from pathlib import Path
 import sys, math

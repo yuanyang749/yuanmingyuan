@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Freestanding lacquered console and a celadon vase. Modern study, no historical attribution."""
 
 import sys

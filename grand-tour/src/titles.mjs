@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Delroy
+// SPDX-License-Identifier: GPL-3.0-or-later
 import * as T from 'three';
 
 const ease=x=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(x,1)));

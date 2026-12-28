@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Open each Cycles scene, check the camera and make its output portable."""
 import bpy
 from pathlib import Path

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Delroy
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Fit one newly generated perspective camera to rigid objects before keyframing."""
 
 from mathutils import Vector
