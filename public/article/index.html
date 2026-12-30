@@ -13,7 +13,7 @@ body{background:#faf9f5;color:#202f2c;margin:0 auto;max-width:960px;font:18px/1.
 <p>想在某个细节上多停一会儿？<a href="https://yuanyang749.github.io/yuanmingyuan/tutorial/">打开九洲清晏互动教程</a>，用手指或鼠标把分割线拖到柱头、窗棂或匾额上，来回看两版的差别。</p>
 <p>这六秒里，光换材质能做到哪一步？我把同一座殿存了三个版本，专门留了一版只换材质。第三节里，我们就拿这根朱柱做对照。</p>
 <p>后来，我们把精修圆明三园时用过的方法和 Blender 脚本整理成了一个公开的 Codex 技能。<strong>哪怕手头没有模型，也能跟着做。</strong> 用它在本地生成一座五开间样殿和一组水岸场景，改完模型，还能把同机位的两张图做成开头那样的六秒滑动对比。</p>
-<p><a href="https://raw.githubusercontent.com/yuanyang749/yuanmingyuan/main/skills/blender-architectural-restoration.zip">下载建筑与园林复原技能 V2.0</a>　·　<a href="https://github.com/yuanyang749/yuanmingyuan/tree/main/skills/blender-architectural-restoration">在 GitHub 查看源码</a></p>
+<p><a href="https://raw.githubusercontent.com/yuanyang749/yuanmingyuan/main/skills/blender-architectural-restoration.zip">下载建筑与游戏场景精修 Skill 4.0</a>　·　<a href="https://github.com/yuanyang749/yuanmingyuan/tree/main/skills/blender-architectural-restoration">在 GitHub 查看源码</a></p>
 <h2><strong>装好技能，先挑一个你最想解决的问题</strong></h2>
 <p>1、房子像玩具？用样殿锁定机位，先只换朱漆材质，再补窗棂和檐下构件。留意两处变化，柱面上的反光在哪一步变了？窗格上的影子呢？</p>
 <p>2、院子像沙盘？打开水岸示例，暂时隐藏阔叶树和垂柳的叶子，看看树干从哪里分叉。再把叶子打开，看看两棵树的轮廓和枝叶间的空隙有什么不同。</p>
@@ -155,6 +155,7 @@ body{background:#faf9f5;color:#202f2c;margin:0 auto;max-width:960px;font:18px/1.
 <h2><strong>十一、我把这套精修方法做成了一个 Codex 技能</strong></h2>
 <p>做完这几个特写，我发现自己每次都要跟 AI 重复几句话。原工程留一份，换材质的时候别动相机，出完检查图先停。哪次忘了说，下一张图的光线、焦距和构图可能全变了。两张图摆在一起，连我自己都说不清到底是哪一步起了作用。</p>
 <p>后来我把这些经验和实际跑过的 Blender 脚本整理成了 <strong>blender-architectural-restoration V2.0</strong>，放在 GitHub 上，大家可以直接下载。</p>
+<p>本文演示的是当时的 2.0 版。现在的 <a href="https://github.com/yuanyang749/yuanmingyuan/blob/main/skills/blender-architectural-restoration/references/game.md">4.0 版</a>保留了这些样例，还可以把带铰链的玉匣导入游戏，检查开盖、取璧和归位。</p>
 <p>这套技能里，制作说明告诉 Codex 怎么查资料、拆分镜头、安排精修顺序。配套脚本能在本地 Blender 里生成一座五开间样殿和一组水岸场景。你可以打开工程，把树叶藏起来看分叉，也可以把时间轴拖到鱼转身的那一帧，看看鱼尾是怎么弯的。两个示例都能独立运行，不用先下载七分钟的影片或圆明园原工程。</p>
 <h2><strong>第一次用，建议先试水岸</strong></h2>
 <p>1、装好 Blender。我们用来测试的版本是 5.2.1。<a href="https://raw.githubusercontent.com/yuanyang749/yuanmingyuan/main/skills/blender-architectural-restoration.zip">下载技能安装包</a>，解压后把含有 SKILL.md 的 blender-architectural-restoration 文件夹放到用户主目录下的 .codex/skills/ 里。</p>
@@ -177,7 +178,7 @@ body{background:#faf9f5;color:#202f2c;margin:0 auto;max-width:960px;font:18px/1.
 <p>4、<a href="https://yuanyang749.github.io/yuanmingyuan/tutorial/">九洲清晏 · 五组可拖动对照</a>　·　<a href="#film">直接观看 75 秒精修教学片</a></p>
 <h2><strong>二、工程和工具</strong></h2>
 <p>1、<a href="https://github.com/yuanyang749/yuanmingyuan">圆明园 GitHub 项目与重制说明</a></p>
-<p>2、<a href="https://github.com/yuanyang749/yuanmingyuan/tree/main/skills/blender-architectural-restoration">建筑与园林复原技能 V2.0 源码</a>　<a href="https://github.com/yuanyang749/yuanmingyuan/blob/main/skills/blender-architectural-restoration/references/garden.md">园林组件说明</a>　<a href="https://github.com/yuanyang749/yuanmingyuan/blob/main/skills/blender-architectural-restoration/references/quality.md">多机位检查方法</a></p>
+<p>2、<a href="https://github.com/yuanyang749/yuanmingyuan/tree/main/skills/blender-architectural-restoration">建筑与游戏场景精修 Skill 最新源码</a>　<a href="https://github.com/yuanyang749/yuanmingyuan/blob/main/skills/blender-architectural-restoration/references/garden.md">园林组件说明</a>　<a href="https://github.com/yuanyang749/yuanmingyuan/blob/main/skills/blender-architectural-restoration/references/quality.md">多机位检查方法</a></p>
 <p>3、<a href="https://www.blender.org/">Blender</a>　<a href="https://threejs.org/">Three.js</a>　<a href="https://ffmpeg.org/">FFmpeg</a></p>
 <h2><strong>三、对照史料</strong></h2>
 <p>1、<a href="https://visualizingcultures.mit.edu/garden_perfect_brightness/ymy1_visnav01.html">MIT 整理的《圆明园四十景图》图览</a></p>

@@ -4,6 +4,8 @@ Based on the file tree reviewed on 2026-12-28 (tree 6869c45b12374b9945d26cdd5e22
 
 基于 2026-12-28 的仓库文件树。以下路径仅对有权授权的原创代码生效；排除已有独立许可或第三方内容。新增文件应主动注明适用许可。
 
+The lists below also include the Skill 4.0 tools. / 下列清单已补入 Skill 4.0 工具。
+
 ## GPL-3.0-or-later
 
 - `.github/workflows/pages.yml`
@@ -85,6 +87,8 @@ Based on the file tree reviewed on 2026-12-28 (tree 6869c45b12374b9945d26cdd5e22
 - `skills/blender-architectural-restoration/scripts/facade.py`
 - `skills/blender-architectural-restoration/scripts/fish.py`
 - `skills/blender-architectural-restoration/scripts/framing.py`
+- `skills/blender-architectural-restoration/scripts/game_export.py`
+- `skills/blender-architectural-restoration/scripts/game_prop.py`
 - `skills/blender-architectural-restoration/scripts/garden.py`
 - `skills/blender-architectural-restoration/scripts/hall.py`
 - `skills/blender-architectural-restoration/scripts/joinery.py`
@@ -104,6 +108,9 @@ Based on the file tree reviewed on 2026-12-28 (tree 6869c45b12374b9945d26cdd5e22
 
 ## MIT
 
+- `skills/blender-architectural-restoration/assets/game/index.html`
+- `skills/blender-architectural-restoration/assets/game/preview.mjs`
+- `skills/blender-architectural-restoration/scripts/frame_report.py`
 - `skills/blender-architectural-restoration/scripts/wipe.py`
 - `skills/blender-architectural-restoration/scripts/workshop.py`
 

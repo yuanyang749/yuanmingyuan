@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Delroy -->
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>玉匣 · 游戏道具交互检查</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#132e30;color:#fff2d1;font:16px/1.5 system-ui,sans-serif}
+canvas{position:fixed;inset:0;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;padding:clamp(14px,4vh,40px) 4vw;gap:16px;pointer-events:none}
+header{top:0;justify-content:space-between;background:linear-gradient(#08191b7a,transparent)}
+h1{font:600 clamp(23px,3vw,42px) 'Songti SC',serif;letter-spacing:.18em;margin:0}
+small{letter-spacing:.17em;font-size:12px}
+footer{bottom:0;justify-content:center;background:linear-gradient(transparent,#041112c7)}
+button{border:1px solid #ffeece8c;color:inherit;border-radius:4px;min-height:46px;background:#103130a8;font:inherit;pointer-events:auto;padding:10px 22px}
+button:enabled{cursor:pointer}
+#next{color:#183638;background:#ffe8b5;min-width:140px;font-weight:600}
+#next:disabled{opacity:.75}
+#notice{position:absolute;top:48%;left:10%;right:10%;text-align:center}
+@media(max-height:480px){header,footer{padding-block:6px}button{min-height:36px;padding-block:4px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}
+</script>
+<canvas aria-label="可拖动旋转视角的三维玉匣"></canvas>
+<header><h1>玉匣</h1><small>拖动查看 · 滚轮缩放</small></header>
+<div id="notice" role="status">正在载入。请用本地 HTTP 服务打开，检查 three 和 case.glb 是否就绪。</div>
+<footer><button id="next" disabled>载入中</button><button id="reset" disabled>重置 R</button></footer>
+<script type="module" src="./preview.mjs"></script>
+</html>

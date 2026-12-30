@@ -9,6 +9,8 @@
 - `scripts/facade.py`
 - `scripts/fish.py`
 - `scripts/framing.py`
+- `scripts/game_export.py`
+- `scripts/game_prop.py`
 - `scripts/garden.py`
 - `scripts/hall.py`
 - `scripts/joinery.py`
@@ -27,6 +29,9 @@
 
 ## MIT
 
+- `assets/game/index.html`
+- `assets/game/preview.mjs`
+- `scripts/frame_report.py`
 - `scripts/wipe.py`
 - `scripts/workshop.py`
 
