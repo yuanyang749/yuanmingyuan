@@ -4,7 +4,7 @@
 
 我们把制作影片时用到的建模和光影技巧整理成了 **Blender 精修 Skill 4.0**。这次，你还可以用它搭建游戏场景，制作能拿起、能放回的道具。
 
-**[在线漫游](https://yuanyang749.github.io/yuanmingyuan/) · [下载 Skill 4.0](https://raw.githubusercontent.com/yuanyang749/yuanmingyuan/main/skills/blender-architectural-restoration.zip) · [生成 4K](docs/film.md)**
+**[在线漫游](https://yuanyang749.github.io/yuanmingyuan/) · [看实机开匣](#鹤隐阁实机演示) · [下载 Skill 4.0](https://raw.githubusercontent.com/yuanyang749/yuanmingyuan/main/skills/blender-architectural-restoration.zip) · [生成 4K](docs/film.md)**
 
 [English tour](https://yuanyang749.github.io/yuanmingyuan/?lang=en&voice=en) · [1080p MP4](https://github.com/yuanyang749/yuanmingyuan/releases/download/tour-v2/Yuanmingyuan-Grand-Tour-1080p.mp4) · [License](LICENSE.md)
 
@@ -13,6 +13,37 @@
 ## Blender 精修 Skill 4.0
 
 无需下载影片或整座园林。用独立安装包从零生成可编辑的 `.blend`，或在已有工程中调整构件、材质与光影。[观看 75 秒精修对比](https://yuanyang749.github.io/yuanmingyuan/tutorial/#film)
+
+### 鹤隐阁实机演示
+
+做仙侠游戏《鹤隐阁》时，我们用第一人称镜头检查道具近看时的质感。朱漆匣打开，玉璧在双手间升起。随着玉璧从平放转向正面，可以看到金鹤羽纹上的反光和玉石内部的云纹。
+
+![《鹤隐阁》第一人称实机录像，朱漆匣开启，半透明双手托起鹤纹玉璧，再将它放回匣中](docs/heyinge/jade.webp)
+
+动图取自 WebGPU 实机录像的第 14 至 21 秒。下面八组特写裁自同一段 1080p 录像，点击图片可放大。
+
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="docs/heyinge/burner.webp"><img src="docs/heyinge/burner.webp" width="100%" alt="线装书和画卷旁，三足香炉的镂空炉盖上升起一缕烟"></a><br><strong>镂空三足香炉</strong></td>
+    <td width="50%" align="center"><a href="docs/heyinge/porcelain.webp"><img src="docs/heyinge/porcelain.webp" width="100%" alt="梅枝白瓷葫芦瓶、云纹佩剑和红穗映在漆面上"></a><br><strong>梅枝葫芦瓶与佩剑</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/heyinge/sphere.webp"><img src="docs/heyinge/sphere.webp" width="100%" alt="浑仪的铜环刻度和深蓝球面上的星图"></a><br><strong>星图浑仪</strong></td>
+    <td width="50%" align="center"><a href="docs/heyinge/furnace.webp"><img src="docs/heyinge/furnace.webp" width="100%" alt="药柜前的双耳铜炉，炉火照亮炉身下缘"></a><br><strong>双耳炼丹炉</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/heyinge/knob.webp"><img src="docs/heyinge/knob.webp" width="100%" alt="朱漆木门上的铜环，门内案上放着青瓷瓶"></a><br><strong>朱漆门与铜环</strong></td>
+    <td width="50%" align="center"><a href="docs/heyinge/reading.webp"><img src="docs/heyinge/reading.webp" width="100%" alt="藏经阁的灯光落在线装书和展开的卷轴上"></a><br><strong>案灯与书卷</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/heyinge/lantern.webp"><img src="docs/heyinge/lantern.webp" width="100%" alt="庭院石灯透出暖光，桃枝在石板上投下树影"></a><br><strong>桃枝与石灯</strong></td>
+    <td width="50%" align="center"><a href="docs/heyinge/pond.webp"><img src="docs/heyinge/pond.webp" width="100%" alt="水面映着蓝天和栏杆，红白锦鲤从荷叶旁游过"></a><br><strong>荷花与锦鲤</strong></td>
+  </tr>
+</table>
+
+### 从示例开始
+
+安装包附带轻量版 Three.js 玉匣，方便拆开研究铰链、拾取与复位。完整的《鹤隐阁》场景和手部模型未随包分发。
 
 | 想做的事 | 从这里开始 |
 | --- | --- |
@@ -30,9 +61,7 @@
 
 > 使用 $blender-architectural-restoration 生成可编辑的朱漆玉匣。把匣身、铰链和玉璧分开，导出 GLB。在 Three.js 中验证开盖、取璧、放回和合盖，中途按重置也要能回到初始状态。
 
-[![玉匣交互录制，匣盖沿背面铰链打开，玉璧升起、转向玩家再归位](docs/game-prop.gif)](skills/blender-architectural-restoration/references/game.md)
-
-*随包示例在 Three.js 中的实际运行效果。按 E 交互，按 R 复位。*
+[查看随包示例动图](docs/game-prop.gif) · 运行示例后，按 `E` 交互，按 `R` 复位。
 
 [查看生成脚本](skills/blender-architectural-restoration/scripts/game_prop.py) · [查看交互代码](skills/blender-architectural-restoration/assets/game/preview.mjs) · [完整技能说明](skills/blender-architectural-restoration/SKILL.md)
 
